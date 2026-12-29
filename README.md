@@ -1,5 +1,7 @@
 # Enterprise Copilot · 差旅助手
 
+[![Ubuntu 和 Windows 离线检查](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml)
+
 **查到出差当晚的制度，改一项费用看清差额，再由本人确认一张可追溯的本地模拟工单。**
 
 `0.4.0 · P2`　[从工单到复核与撤回](docs/p2.md) · [90 秒演示](docs/demo.md) · [实测与失败样本](docs/evaluation.md) · [架构](docs/architecture.md) · [讲解与面试](docs/interview.md) · [验收记录](docs/progress.md)
@@ -15,6 +17,13 @@
 ![Chromium 运行截图，深圳两晚超标 300 元，交通待核 860 元](docs/images/expense-review.png)
 
 ## 两种启动方式
+
+如果尚未下载源码，先在 Windows PowerShell、macOS 或 Linux 终端执行以下命令。已有源码时，直接在项目根目录选用本机开发或 Docker Compose。
+
+```sh
+git clone https://github.com/lkygonnaberich/enterprise-ai-copilot.git
+cd enterprise-ai-copilot
+```
 
 ### 本机开发
 

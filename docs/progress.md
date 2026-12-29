@@ -4,7 +4,9 @@
 
 - **交付核对**　按已复验的 0.4.0 源码包清单逐项比对 308 个文件，工作区内容与清单一致。`scripts/package_source.py` 核对 764 处相对链接。`git diff --cached --check` 通过。首个提交 `69afabb` 仅按 `.gitattributes` 将初始迁移 SQL 的换行统一为 LF。
 - **公开范围**　保留 `.env.example`、虚构制度、演示截图和已审查的评测报告。用 `git check-ignore -v` 与 `git ls-files` 核对，排除本机 `.env`、数据库、上传文件、运行日志和依赖。提交使用 GitHub 隐私邮箱。发布操作未调用真实模型。
-- **复核方法**　按[交接说明](preflight.md)从公开仓库获取副本，核对 `git rev-parse HEAD` 和远端 `main`。各次提交的系统、步骤和结果见 [GitHub Actions](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml)。以下历史记录中的未建仓、未推送和未执行项均指对应日期。
+- **公开访问复验**　首次推送后，匿名访问仓库首页和演示截图均返回 HTTP 200。用 `git clone` 在空目录获取公开副本，`git rev-parse HEAD` 与远端 `main` 一致。提交 `b32398d` 的 308 个文件与本机的 Git 对象和文件模式逐项相符。`git fsck --full --strict` 通过，`python scripts/package_source.py` 核对 766 处相对链接，`python -B -m unittest discover -s tests` 通过 21 项基础测试。
+- **D01 首次远端回归**　[运行记录 52444991257](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/runs/52444991257) 对提交 `b32398d` 执行 `python scripts/setup.py` 和 `python scripts/verify.py`。Ubuntu 24.04 和 Windows 各自通过 350 项 Python 测试、13 个子测试、20 项前端单测和 76 项浏览器测试。两套环境的结果分开统计，基础测试已包含在 Python 回归中。仅 Ubuntu 执行 `docker compose config --quiet`，未启动容器或接入真实模型。
+- **后续复核**　按[交接说明](preflight.md)获取源码，在 [GitHub Actions](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml) 按提交号查看本次构建结果。以下历史记录中的未建仓、未推送和未执行项均指对应日期。
 
 **2026-12-28 · 已接回 0.4.0 完整版。** 已按作者选择保留 P0、P1 和 P2。项目以本机可复现的求职作品为目标，[计划](development_plan.md)内 A–E 五阶段均已有实现。以下记录区分交出基线、交回包及 Windows 本机复验。对照[上次交接点](handoff-20261227.md)与[交回对比](compatibility.md)查看增量。
 
