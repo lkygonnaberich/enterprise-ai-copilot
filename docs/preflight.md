@@ -1,6 +1,6 @@
 # P2 交接与公开前核实
 
-范围为虚构公司、合成场景和仅本地模拟身份。交付物是源码与可复核的实验记录。未初始化或发布仓库，未选择开源许可证。最新的执行次数、错误和重跑结果见[进度](progress.md)。
+范围为虚构公司、合成场景和仅本地模拟身份。[公开仓库](https://github.com/lkygonnaberich/enterprise-ai-copilot)提供源码与可复核的实验记录。未选择开源许可证。最新的执行次数、错误和重跑结果见[进度](progress.md)。
 
 ## 1. 任务书第 13 节逐项核对
 
@@ -39,24 +39,25 @@ python3.11 scripts/verify.py
 python3.11 scripts/package_source.py --out ../copilot-review.zip
 ```
 
-## 3. 作者决定是否建仓与公开
+## 3. 获取公开版本与核对提交范围
 
 [打包程序](../scripts/package_source.py)按源码目录、固定配置、演示图片和[成对报告摘要清单](../evaluation/results/reports.sha256)选择文件，检查路径、体积、链接及常见本机标识和凭据模式。请对照[忽略清单](../.gitignore)人工复核新增源文件、图片、任务书、合成样本和评测报告的公开范围。不要提交真实资料、个人记录、路径、密钥、API 响应日志、上传附件、索引、数据库、依赖、权重或构建目录。自动扫描无法判断所有隐私与授权问题。
 
-如决定创建本地仓库，建议在**新解压且尚未安装依赖**的目录执行以下命令。PowerShell 和 macOS / Linux 均可。先核对清单，确认后再暂存和提交。
+在一个尚无同名子目录的位置获取源码。以下命令适用于 Windows PowerShell 和 macOS / Linux。
 
 ```sh
-git init -b main
-git status --short --untracked-files=all
-git add --dry-run .
+git clone https://github.com/lkygonnaberich/enterprise-ai-copilot.git
+cd enterprise-ai-copilot
+git rev-parse HEAD
+git status --short --branch
 ```
 
+按 [README](../README.md) 安装并运行。后续修改时只暂存已审查的文件，在提交前复核差异。
+
 ```sh
-git add .
 git diff --cached --stat
 git diff --cached --check
 git diff --cached
-git commit -m "交付差旅助手 P2 本机复核、企业隔离与模拟回执"
 ```
 
-如果决定推送，可先在自己的账号下建空的私有仓库，核对可见性、访问权限、Actions 权限和目标地址。将 `git remote add origin <仓库地址>` 中的占位文字整体替换为实际地址，再用 `git remote -v` 检查。由作者在准备好时执行 `git push -u origin main`，然后在 Actions 核对[离线检查工作流](../.github/workflows/ci.yml)。是否对外公开和采用何种许可另行决定。
+发布后在 [GitHub Actions](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml) 按提交号核对 [离线检查工作流](../.github/workflows/ci.yml) 的 Linux 与 Windows 结果。工作流不需要真实模型密钥。

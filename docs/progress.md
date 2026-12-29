@@ -1,12 +1,18 @@
 # 开发进度
 
-**2026-12-28 · 已接回 0.4.0 完整版。** 已按作者选择保留 P0、P1 和 P2。项目以本机可复现的求职作品为目标，[计划](development_plan.md)内 A–E 五阶段均已有实现。以下记录区分交出基线、交回包及 Windows 本机复验。对照[上次交接点](handoff-20261227.md)与[交回对比](compatibility.md)查看增量，项目未初始化 Git 或对外发布。
+**2026-12-29 · D05 公开交付。** 作者确认在 [lkygonnaberich/enterprise-ai-copilot](https://github.com/lkygonnaberich/enterprise-ai-copilot) 公开源码，主分支为 `main`。项目仍在本机运行，未部署公网服务，未指定开源许可证。
+
+- **交付核对**　按已复验的 0.4.0 源码包清单逐项比对 308 个文件，工作区内容与清单一致。`scripts/package_source.py` 核对 764 处相对链接。`git diff --cached --check` 通过。首个提交 `69afabb` 仅按 `.gitattributes` 将初始迁移 SQL 的换行统一为 LF。
+- **公开范围**　保留 `.env.example`、虚构制度、演示截图和已审查的评测报告。用 `git check-ignore -v` 与 `git ls-files` 核对，排除本机 `.env`、数据库、上传文件、运行日志和依赖。提交使用 GitHub 隐私邮箱。发布操作未调用真实模型。
+- **复核方法**　按[交接说明](preflight.md)从公开仓库获取副本，核对 `git rev-parse HEAD` 和远端 `main`。各次提交的系统、步骤和结果见 [GitHub Actions](https://github.com/lkygonnaberich/enterprise-ai-copilot/actions/workflows/ci.yml)。以下历史记录中的未建仓、未推送和未执行项均指对应日期。
+
+**2026-12-28 · 已接回 0.4.0 完整版。** 已按作者选择保留 P0、P1 和 P2。项目以本机可复现的求职作品为目标，[计划](development_plan.md)内 A–E 五阶段均已有实现。以下记录区分交出基线、交回包及 Windows 本机复验。对照[上次交接点](handoff-20261227.md)与[交回对比](compatibility.md)查看增量。
 
 ## 还剩多少
 
 以本地可演示、可复现的求职项目为范围，**5 个阶段已完成，剩余必做开发模块 0 个**。A 为设计和业务规则，B 为离线问答、费用和确认，C 为模型接入与评测，D 为工程验证和展示，E 为协作复核、企业隔离和本地沙箱。T01–T42 是业务验收场景，和自动化测试数量分开统计。
 
-本机日常启动用 `py -3.11 scripts/start.py --demo`，首次安装及其他系统见[快速开始](../README.md)。[复验说明](compatibility.md)列有兼容性、测试结果及边界。公开 GitHub、选择许可证和接入真实系统均未执行。[模型版](deepseek.md)使用独立数据库和端口。组合咨询和接续追问已补题。下一项建议是收集独立拟写的匿名模拟问题，在测试前固定评分规则，评估更多简短问法和拒答理由。现有成绩仅说明固定样例复跑结果。
+本机日常启动用 `py -3.11 scripts/start.py --demo`，首次安装及其他系统见[快速开始](../README.md)。[复验说明](compatibility.md)列有兼容性、测试结果及边界。[模型版](deepseek.md)使用独立数据库和端口。组合咨询和接续追问已补题。下一项建议是收集独立拟写的匿名模拟问题，在测试前固定评分规则，评估更多简短问法和拒答理由。现有成绩仅说明固定样例复跑结果。
 
 ## DeepSeek 接入 · 2026-12-28
 
