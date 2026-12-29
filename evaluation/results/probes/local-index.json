@@ -1,0 +1,27 @@
+{
+  "source": "model",
+  "started_at": "2026-12-27T12:52:26.314301Z",
+  "builds": [
+    {
+      "encoded_at_startup": 6,
+      "count": 6
+    },
+    {
+      "encoded_at_startup": 0,
+      "count": 6
+    }
+  ],
+  "index": "zh-5e1c21ff51701a90acf27fad696e4d29",
+  "dimension": 512,
+  "embedding": "bge-small-zh-v1.5-15b717c382bc",
+  "reranker": "bge-reranker-base-dd98f3e67837",
+  "verified_modes": [
+    "bm25",
+    "vector",
+    "hybrid",
+    "rerank"
+  ],
+  "count_after_two_rebuilds": 7,
+  "retired_visible": false,
+  "ended_at": "2026-12-27T12:52:37.842201Z"
+}

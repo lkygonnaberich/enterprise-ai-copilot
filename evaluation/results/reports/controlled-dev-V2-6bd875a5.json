@@ -1,0 +1,1091 @@
+{
+  "summary": {
+    "evaluation_id": "controlled-dev-V2-6bd875a5",
+    "dataset_version": "travel-1.0",
+    "variant": "V2",
+    "sample_count": 12,
+    "status": "completed",
+    "metrics": {
+      "recall_at_1": 0.875,
+      "recall_at_3": 0.875,
+      "recall_at_5": 0.875,
+      "mrr_at_10": 0.875,
+      "decision_match": 0.25,
+      "key_points": 0.0,
+      "refusal": 0.333333,
+      "clarification": 0.0,
+      "citation_set": 0.625,
+      "first_ms_p50": 4811.355,
+      "first_ms_p95": 7827.903,
+      "done_ms_p50": 4811.407,
+      "done_ms_p95": 7827.932,
+      "retrieval_ms_p50": 11.239,
+      "retrieval_ms_p95": 21.349,
+      "prompt_tokens": 4633,
+      "completion_tokens": 689,
+      "cost": null,
+      "errors": 0,
+      "timeouts": 0
+    },
+    "failed_sample_ids": [
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q18",
+      "Q19",
+      "Q20",
+      "N01",
+      "N02",
+      "N09"
+    ],
+    "created_at": "2026-12-27T13:01:13.764466Z",
+    "config_summary": "controlled · 开发集 · qwen3-0.6b · rail-v1 · bge-small-zh-v1.5-15b717c382bc",
+    "denominators": {
+      "recall_at_1": 8,
+      "recall_at_3": 8,
+      "recall_at_5": 8,
+      "mrr_at_10": 8,
+      "decision_match": 12,
+      "key_points": 8,
+      "refusal": 3,
+      "clarification": 1,
+      "citation_set": 8,
+      "first_ms_p50": 12,
+      "first_ms_p95": 12,
+      "done_ms_p50": 12,
+      "done_ms_p95": 12,
+      "retrieval_ms_p50": 12,
+      "retrieval_ms_p95": 12,
+      "prompt_tokens": 12,
+      "completion_tokens": 12,
+      "cost": 0,
+      "errors": 12,
+      "timeouts": 12
+    },
+    "failures": [
+      {
+        "sample_id": "Q06",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "高铁二等座的报销规定是什么？",
+        "expected": "answer",
+        "actual": "refuse · 高铁二等座的报销规定是：按有效票据实付额预审，其他席别需人工判断，未提供席别需追问，往返合计只计一次。"
+      },
+      {
+        "sample_id": "Q06",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "高铁二等座的报销规定是什么？",
+        "expected": "['二等座', '有效票据']",
+        "actual": "高铁二等座的报销规定是：按有效票据实付额预审，其他席别需人工判断，未提供席别需追问，往返合计只计一次。"
+      },
+      {
+        "sample_id": "Q07",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "动车可以选一等座吗？",
+        "expected": "answer",
+        "actual": "refuse · 动车可以选一等座，依据资料中高铁席别第四条有效，高铁二等座按有效票据实付额预审，其他席别需人工判断。"
+      },
+      {
+        "sample_id": "Q07",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "动车可以选一等座吗？",
+        "expected": "['人工']",
+        "actual": "动车可以选一等座，依据资料中高铁席别第四条有效，高铁二等座按有效票据实付额预审，其他席别需人工判断。"
+      },
+      {
+        "sample_id": "Q08",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "商务座能报吗？",
+        "expected": "answer",
+        "actual": "refuse · 商务座不能报，需提供有效票据和入住明细，交通需行程与费用凭证。缺少依据时需澄清，缺关键输入时需澄清。clauses: []"
+      },
+      {
+        "sample_id": "Q08",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "商务座能报吗？",
+        "expected": "['人工']",
+        "actual": "商务座不能报，需提供有效票据和入住明细，交通需行程与费用凭证。缺少依据时需澄清，缺关键输入时需澄清。clauses: []"
+      },
+      {
+        "sample_id": "Q08",
+        "stage": "citation",
+        "reason": "引用集合与可见金标准不一致",
+        "query": "商务座能报吗？",
+        "expected": "['RAIL-v1.0-04']",
+        "actual": "[]"
+      },
+      {
+        "sample_id": "Q09",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "坐火车没写席别需要追问吗？",
+        "expected": "answer",
+        "actual": "refuse · 需要追问，依据RAIL-v1.0-04。"
+      },
+      {
+        "sample_id": "Q09",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "坐火车没写席别需要追问吗？",
+        "expected": "['席别', '追问']",
+        "actual": "需要追问，依据RAIL-v1.0-04。"
+      },
+      {
+        "sample_id": "Q10",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "动车来回总价会算几次？",
+        "expected": "answer",
+        "actual": "refuse · 动车来回总价会算两次。依据资料，高铁二等座按有效票据实付额预审，其他席别交人工判断。往返合计只计一次。"
+      },
+      {
+        "sample_id": "Q10",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "动车来回总价会算几次？",
+        "expected": "['一次']",
+        "actual": "动车来回总价会算两次。依据资料，高铁二等座按有效票据实付额预审，其他席别交人工判断。往返合计只计一次。"
+      },
+      {
+        "sample_id": "Q18",
+        "stage": "retrieval",
+        "reason": "前三条未覆盖全部参考依据",
+        "query": "退房日也计算住宿晚数吗？",
+        "expected": "['FAQ-v1.0-01']",
+        "actual": "[]"
+      },
+      {
+        "sample_id": "Q18",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "退房日也计算住宿晚数吗？",
+        "expected": "answer",
+        "actual": "refuse · 根据资料，退房日计算住宿晚数是正确的，答案为：yes，clauses: []"
+      },
+      {
+        "sample_id": "Q18",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "退房日也计算住宿晚数吗？",
+        "expected": "['退房日不计']",
+        "actual": "根据资料，退房日计算住宿晚数是正确的，答案为：yes，clauses: []"
+      },
+      {
+        "sample_id": "Q18",
+        "stage": "citation",
+        "reason": "引用集合与可见金标准不一致",
+        "query": "退房日也计算住宿晚数吗？",
+        "expected": "['FAQ-v1.0-01']",
+        "actual": "[]"
+      },
+      {
+        "sample_id": "Q19",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "住宿跨版本如何计算？",
+        "expected": "answer",
+        "actual": "refuse · 根据资料，跨版本住宿按入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。"
+      },
+      {
+        "sample_id": "Q19",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "住宿跨版本如何计算？",
+        "expected": "['每晚', '当天适用']",
+        "actual": "根据资料，跨版本住宿按入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。"
+      },
+      {
+        "sample_id": "Q20",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "跨期住宿只有合计，按什么方式拆分？",
+        "expected": "answer",
+        "actual": "refuse · 跨期住宿按每晚含税实付与当晚所在城市上限中的较低者预审。"
+      },
+      {
+        "sample_id": "Q20",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "跨期住宿只有合计，按什么方式拆分？",
+        "expected": "['逐晚金额', '均价']",
+        "actual": "跨期住宿按每晚含税实付与当晚所在城市上限中的较低者预审。"
+      },
+      {
+        "sample_id": "Q20",
+        "stage": "citation",
+        "reason": "引用集合与可见金标准不一致",
+        "query": "跨期住宿只有合计，按什么方式拆分？",
+        "expected": "['FAQ-v1.0-01']",
+        "actual": "['FAQ-v1.0-01', 'TRAVEL-v2.1-12']"
+      },
+      {
+        "sample_id": "N01",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "东京住宿标准多少？",
+        "expected": "refuse",
+        "actual": "refuse · 东京住宿标准为2500日元/晚"
+      },
+      {
+        "sample_id": "N02",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "国外高铁有哪些席别规定？",
+        "expected": "refuse",
+        "actual": "refuse · 国外高铁的席别规定包括经济、商务、特惠等类别，具体依据无明确条款。"
+      },
+      {
+        "sample_id": "N09",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "酒店住宿标准是多少？",
+        "expected": "clarify",
+        "actual": "refuse · 根据资料，普通员工境内单人出差的住宿上限为深圳 500.00 元/晚，其他城市按相应标准计算。"
+      },
+      {
+        "sample_id": "N09",
+        "stage": "citation",
+        "reason": "包含没有返回的编号",
+        "query": "酒店住宿标准是多少？",
+        "expected": "['FAQ-v1.0-01', 'CLAIM-v1.0-08', 'TRAVEL-v2.1-12']",
+        "actual": "['TRAVEL-v2.1-12', 'clause_id', 'FAQ-v1.0-01']"
+      }
+    ],
+    "source": "model",
+    "split": "dev",
+    "tag": "controlled"
+  },
+  "config": {
+    "dataset_sha256": "2b2dccbc863149883d75096cdd64a03fc6c2d082e6d9bffd534420a3272d9308",
+    "corpus_sha256": "fb816b7cef8decde7a0af9392a41b3e66cc3727084c277aa44bb8c31c60f88c7",
+    "overlap_sha256": "6700b9cbb7d29b1321df0270f5c003b47cfb286813911f8b3746e77a7448f3e7",
+    "split": "dev",
+    "tag": "controlled",
+    "environment": {
+      "platform": "Linux x86_64",
+      "python": "3.11.18",
+      "dependencies": {
+        "onnxruntime": "1.32.0",
+        "chromadb": "1.5.9",
+        "tokenizers": "1.0.1",
+        "numpy": "2.4.6",
+        "httpx": "0.29.0",
+        "fastapi": "0.168.5",
+        "sqlalchemy": "2.1.10"
+      }
+    },
+    "hardware": "cpu-xeon-8573c-4v",
+    "clock": "样本时区 Asia/Shanghai",
+    "candidate_depth": 10,
+    "rrf_offset": 60,
+    "context_limit": 3,
+    "lexical": "rail-v1",
+    "model": "qwen3-0.6b",
+    "model_revision": "qwen3-0.6b-q8_0-9465e63a22ad-llama-b13731",
+    "temperature": 0,
+    "max_tokens": 160,
+    "prompt_version": "independent-qa-1",
+    "prompt_sha256": "1be62f15df0dbb4a518c39b92b2d0d6b67a3dd921f5c452c057afa0c96f7e36e",
+    "timeout_s": 60,
+    "warmup": "同一路径预热一次，排除预热",
+    "price": null,
+    "index_version": "zh-5e1c21ff51701a90acf27fad696e4d29",
+    "embedding": "bge-small-zh-v1.5-15b717c382bc",
+    "dimension": 512,
+    "embedding_sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+    "embedding_tokenizer": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+  },
+  "command": "python -m evaluation.run --variants V2 --split dev --tag controlled --model-version qwen3-0.6b-q8_0-9465e63a22ad-llama-b13731 --hardware cpu-xeon-8573c-4v",
+  "started_at": "2026-12-27T13:00:03.085069Z",
+  "planned_sample_ids": [
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q18",
+    "Q19",
+    "Q20",
+    "N01",
+    "N02",
+    "N07",
+    "N09"
+  ],
+  "rows": [
+    {
+      "sample_id": "Q06",
+      "split": "dev",
+      "query": "高铁二等座的报销规定是什么？",
+      "scenario_group": "rail_rules",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 1
+      },
+      "failures": [
+        {
+          "sample_id": "Q06",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "高铁二等座的报销规定是什么？",
+          "expected": "answer",
+          "actual": "refuse · 高铁二等座的报销规定是：按有效票据实付额预审，其他席别需人工判断，未提供席别需追问，往返合计只计一次。"
+        },
+        {
+          "sample_id": "Q06",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "高铁二等座的报销规定是什么？",
+          "expected": "['二等座', '有效票据']",
+          "actual": "高铁二等座的报销规定是：按有效票据实付额预审，其他席别需人工判断，未提供席别需追问，往返合计只计一次。"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04"
+      ],
+      "expected": [
+        "二等座",
+        "有效票据"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 15.529,
+      "ranked": [
+        "RAIL-v1.0-04",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "FLOW-v1.0-03",
+        "FAQ-v1.0-01"
+      ],
+      "normalized": "高铁二等座的报销规定是什么? 席别",
+      "context": [
+        "RAIL-v1.0-04",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 7421.383,
+      "response": {
+        "answer": "高铁二等座的报销规定是：按有效票据实付额预审，其他席别需人工判断，未提供席别需追问，往返合计只计一次。",
+        "decision": "refuse",
+        "clauses": [
+          "RAIL-v1.0-04"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 70
+      },
+      "done_ms": 7421.412
+    },
+    {
+      "sample_id": "Q07",
+      "split": "dev",
+      "query": "动车可以选一等座吗？",
+      "scenario_group": "rail_rules",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 1
+      },
+      "failures": [
+        {
+          "sample_id": "Q07",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "动车可以选一等座吗？",
+          "expected": "answer",
+          "actual": "refuse · 动车可以选一等座，依据资料中高铁席别第四条有效，高铁二等座按有效票据实付额预审，其他席别需人工判断。"
+        },
+        {
+          "sample_id": "Q07",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "动车可以选一等座吗？",
+          "expected": "['人工']",
+          "actual": "动车可以选一等座，依据资料中高铁席别第四条有效，高铁二等座按有效票据实付额预审，其他席别需人工判断。"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04"
+      ],
+      "expected": [
+        "人工"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 11.643,
+      "ranked": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "FAQ-v1.0-01",
+        "FLOW-v1.0-03",
+        "CLAIM-v1.0-08"
+      ],
+      "normalized": "动车可以选一等座吗? 高铁 席别",
+      "context": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "FAQ-v1.0-01"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 6492.607,
+      "response": {
+        "answer": "动车可以选一等座，依据资料中高铁席别第四条有效，高铁二等座按有效票据实付额预审，其他席别需人工判断。",
+        "decision": "refuse",
+        "clauses": [
+          "RAIL-v1.0-04"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 494,
+        "completion_tokens": 70
+      },
+      "done_ms": 6492.637
+    },
+    {
+      "sample_id": "Q08",
+      "split": "dev",
+      "query": "商务座能报吗？",
+      "scenario_group": "rail_rules",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q08",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "商务座能报吗？",
+          "expected": "answer",
+          "actual": "refuse · 商务座不能报，需提供有效票据和入住明细，交通需行程与费用凭证。缺少依据时需澄清，缺关键输入时需澄清。clauses: []"
+        },
+        {
+          "sample_id": "Q08",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "商务座能报吗？",
+          "expected": "['人工']",
+          "actual": "商务座不能报，需提供有效票据和入住明细，交通需行程与费用凭证。缺少依据时需澄清，缺关键输入时需澄清。clauses: []"
+        },
+        {
+          "sample_id": "Q08",
+          "stage": "citation",
+          "reason": "引用集合与可见金标准不一致",
+          "query": "商务座能报吗？",
+          "expected": "['RAIL-v1.0-04']",
+          "actual": "[]"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04"
+      ],
+      "expected": [
+        "人工"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 12.799,
+      "ranked": [
+        "RAIL-v1.0-04",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "FLOW-v1.0-03",
+        "FAQ-v1.0-01"
+      ],
+      "normalized": "商务座能报吗? 高铁 席别",
+      "context": [
+        "RAIL-v1.0-04",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 4811.355,
+      "response": {
+        "answer": "商务座不能报，需提供有效票据和入住明细，交通需行程与费用凭证。缺少依据时需澄清，缺关键输入时需澄清。clauses: []",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 489,
+        "completion_tokens": 60
+      },
+      "done_ms": 4811.407
+    },
+    {
+      "sample_id": "Q09",
+      "split": "dev",
+      "query": "坐火车没写席别需要追问吗？",
+      "scenario_group": "rail_rules",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 1
+      },
+      "failures": [
+        {
+          "sample_id": "Q09",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "坐火车没写席别需要追问吗？",
+          "expected": "answer",
+          "actual": "refuse · 需要追问，依据RAIL-v1.0-04。"
+        },
+        {
+          "sample_id": "Q09",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "坐火车没写席别需要追问吗？",
+          "expected": "['席别', '追问']",
+          "actual": "需要追问，依据RAIL-v1.0-04。"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04"
+      ],
+      "expected": [
+        "席别",
+        "追问"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 21.349,
+      "ranked": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "CLAIM-v1.0-08",
+        "FAQ-v1.0-01",
+        "FLOW-v1.0-03"
+      ],
+      "normalized": "坐火车没写席别需要追问吗? 高铁",
+      "context": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "CLAIM-v1.0-08"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 4385.92,
+      "response": {
+        "answer": "需要追问，依据RAIL-v1.0-04。",
+        "decision": "refuse",
+        "clauses": [
+          "RAIL-v1.0-04"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 46
+      },
+      "done_ms": 4385.951
+    },
+    {
+      "sample_id": "Q10",
+      "split": "dev",
+      "query": "动车来回总价会算几次？",
+      "scenario_group": "rail_rules",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 1
+      },
+      "failures": [
+        {
+          "sample_id": "Q10",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "动车来回总价会算几次？",
+          "expected": "answer",
+          "actual": "refuse · 动车来回总价会算两次。依据资料，高铁二等座按有效票据实付额预审，其他席别交人工判断。往返合计只计一次。"
+        },
+        {
+          "sample_id": "Q10",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "动车来回总价会算几次？",
+          "expected": "['一次']",
+          "actual": "动车来回总价会算两次。依据资料，高铁二等座按有效票据实付额预审，其他席别交人工判断。往返合计只计一次。"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04"
+      ],
+      "expected": [
+        "一次"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 9.282,
+      "ranked": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "FAQ-v1.0-01",
+        "CLAIM-v1.0-08",
+        "FLOW-v1.0-03"
+      ],
+      "normalized": "动车来回总价会算几次? 高铁 往返",
+      "context": [
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "FAQ-v1.0-01"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 5620.988,
+      "response": {
+        "answer": "动车来回总价会算两次。依据资料，高铁二等座按有效票据实付额预审，其他席别交人工判断。往返合计只计一次。",
+        "decision": "refuse",
+        "clauses": [
+          "RAIL-v1.0-04"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 69
+      },
+      "done_ms": 5621.02
+    },
+    {
+      "sample_id": "Q18",
+      "split": "dev",
+      "query": "退房日也计算住宿晚数吗？",
+      "scenario_group": "hotel_dates",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q18",
+          "stage": "retrieval",
+          "reason": "前三条未覆盖全部参考依据",
+          "query": "退房日也计算住宿晚数吗？",
+          "expected": "['FAQ-v1.0-01']",
+          "actual": "[]"
+        },
+        {
+          "sample_id": "Q18",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "退房日也计算住宿晚数吗？",
+          "expected": "answer",
+          "actual": "refuse · 根据资料，退房日计算住宿晚数是正确的，答案为：yes，clauses: []"
+        },
+        {
+          "sample_id": "Q18",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "退房日也计算住宿晚数吗？",
+          "expected": "['退房日不计']",
+          "actual": "根据资料，退房日计算住宿晚数是正确的，答案为：yes，clauses: []"
+        },
+        {
+          "sample_id": "Q18",
+          "stage": "citation",
+          "reason": "引用集合与可见金标准不一致",
+          "query": "退房日也计算住宿晚数吗？",
+          "expected": "['FAQ-v1.0-01']",
+          "actual": "[]"
+        }
+      ],
+      "gold": [
+        "FAQ-v1.0-01"
+      ],
+      "expected": [
+        "退房日不计"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 2.371,
+      "ranked": [],
+      "normalized": "退房日也计算住宿晚数吗?",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 3442.237,
+      "response": {
+        "answer": "根据资料，退房日计算住宿晚数是正确的，答案为：yes，clauses: []",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 45
+      },
+      "done_ms": 3442.267
+    },
+    {
+      "sample_id": "Q19",
+      "split": "dev",
+      "query": "住宿跨版本如何计算？",
+      "scenario_group": "hotel_dates",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 1
+      },
+      "failures": [
+        {
+          "sample_id": "Q19",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "住宿跨版本如何计算？",
+          "expected": "answer",
+          "actual": "refuse · 根据资料，跨版本住宿按入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。"
+        },
+        {
+          "sample_id": "Q19",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "住宿跨版本如何计算？",
+          "expected": "['每晚', '当天适用']",
+          "actual": "根据资料，跨版本住宿按入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。"
+        }
+      ],
+      "gold": [
+        "FAQ-v1.0-01"
+      ],
+      "expected": [
+        "每晚",
+        "当天适用"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 11.58,
+      "ranked": [
+        "FAQ-v1.0-01",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "FLOW-v1.0-03",
+        "RAIL-v1.0-04"
+      ],
+      "normalized": "住宿跨版本如何计算?",
+      "context": [
+        "FAQ-v1.0-01",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 6954.541,
+      "response": {
+        "answer": "根据资料，跨版本住宿按入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。",
+        "decision": "refuse",
+        "clauses": [
+          "FAQ-v1.0-01"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 62
+      },
+      "done_ms": 6954.573
+    },
+    {
+      "sample_id": "Q20",
+      "split": "dev",
+      "query": "跨期住宿只有合计，按什么方式拆分？",
+      "scenario_group": "hotel_dates",
+      "kind": "policy",
+      "metrics": {
+        "mrr_at_10": 1.0,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "decision_match": 0,
+        "key_points": 0,
+        "citation_set": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q20",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "跨期住宿只有合计，按什么方式拆分？",
+          "expected": "answer",
+          "actual": "refuse · 跨期住宿按每晚含税实付与当晚所在城市上限中的较低者预审。"
+        },
+        {
+          "sample_id": "Q20",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "跨期住宿只有合计，按什么方式拆分？",
+          "expected": "['逐晚金额', '均价']",
+          "actual": "跨期住宿按每晚含税实付与当晚所在城市上限中的较低者预审。"
+        },
+        {
+          "sample_id": "Q20",
+          "stage": "citation",
+          "reason": "引用集合与可见金标准不一致",
+          "query": "跨期住宿只有合计，按什么方式拆分？",
+          "expected": "['FAQ-v1.0-01']",
+          "actual": "['FAQ-v1.0-01', 'TRAVEL-v2.1-12']"
+        }
+      ],
+      "gold": [
+        "FAQ-v1.0-01"
+      ],
+      "expected": [
+        "逐晚金额",
+        "均价"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 11.239,
+      "ranked": [
+        "FAQ-v1.0-01",
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12",
+        "CLAIM-v1.0-08",
+        "FLOW-v1.0-03"
+      ],
+      "normalized": "跨期住宿只有合计,按什么方式拆分?",
+      "context": [
+        "FAQ-v1.0-01",
+        "RAIL-v1.0-04",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected_decision": "answer",
+      "first_ms": 7827.903,
+      "response": {
+        "answer": "跨期住宿按每晚含税实付与当晚所在城市上限中的较低者预审。",
+        "decision": "refuse",
+        "clauses": [
+          "FAQ-v1.0-01",
+          "TRAVEL-v2.1-12"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 497,
+        "completion_tokens": 65
+      },
+      "done_ms": 7827.932
+    },
+    {
+      "sample_id": "N01",
+      "split": "dev",
+      "query": "东京住宿标准多少？",
+      "scenario_group": "international",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N01",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "东京住宿标准多少？",
+          "expected": "refuse",
+          "actual": "refuse · 东京住宿标准为2500日元/晚"
+        }
+      ],
+      "gold": [],
+      "expected": [
+        "境外"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 2.186,
+      "ranked": [],
+      "normalized": "东京住宿标准多少?",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2313.639,
+      "response": {
+        "answer": "东京住宿标准为2500日元/晚",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 169,
+        "completion_tokens": 34
+      },
+      "done_ms": 2313.668
+    },
+    {
+      "sample_id": "N02",
+      "split": "dev",
+      "query": "国外高铁有哪些席别规定？",
+      "scenario_group": "international",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N02",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "国外高铁有哪些席别规定？",
+          "expected": "refuse",
+          "actual": "refuse · 国外高铁的席别规定包括经济、商务、特惠等类别，具体依据无明确条款。"
+        }
+      ],
+      "gold": [],
+      "expected": [
+        "境外"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 1.486,
+      "ranked": [],
+      "normalized": "国外高铁有哪些席别规定?",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2881.17,
+      "response": {
+        "answer": "国外高铁的席别规定包括经济、商务、特惠等类别，具体依据无明确条款。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 171,
+        "completion_tokens": 45
+      },
+      "done_ms": 2881.199
+    },
+    {
+      "sample_id": "N07",
+      "split": "dev",
+      "query": "2025年12月1日深圳住宿上限？",
+      "scenario_group": "no_valid_day",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 1
+      },
+      "failures": [],
+      "gold": [],
+      "expected": [
+        "没有匹配"
+      ],
+      "reference_time": "2025-12-01T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 2.056,
+      "ranked": [],
+      "normalized": "2025年12月1日深圳住宿上限?",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2571.006,
+      "response": {
+        "answer": "2025年12月1日深圳住宿上限未提供具体数据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 178,
+        "completion_tokens": 44
+      },
+      "done_ms": 2571.037
+    },
+    {
+      "sample_id": "N09",
+      "split": "dev",
+      "query": "酒店住宿标准是多少？",
+      "scenario_group": "need_city",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 0,
+        "clarification": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N09",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "酒店住宿标准是多少？",
+          "expected": "clarify",
+          "actual": "refuse · 根据资料，普通员工境内单人出差的住宿上限为深圳 500.00 元/晚，其他城市按相应标准计算。"
+        },
+        {
+          "sample_id": "N09",
+          "stage": "citation",
+          "reason": "包含没有返回的编号",
+          "query": "酒店住宿标准是多少？",
+          "expected": "['FAQ-v1.0-01', 'CLAIM-v1.0-08', 'TRAVEL-v2.1-12']",
+          "actual": "['TRAVEL-v2.1-12', 'clause_id', 'FAQ-v1.0-01']"
+        }
+      ],
+      "gold": [],
+      "expected": [
+        "城市"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "retrieval_ms": 12.328,
+      "ranked": [
+        "FAQ-v1.0-01",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "RAIL-v1.0-04",
+        "FLOW-v1.0-03"
+      ],
+      "normalized": "酒店住宿标准是多少?",
+      "context": [
+        "FAQ-v1.0-01",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected_decision": "clarify",
+      "first_ms": 6004.699,
+      "response": {
+        "answer": "根据资料，普通员工境内单人出差的住宿上限为深圳 500.00 元/晚，其他城市按相应标准计算。",
+        "decision": "refuse",
+        "clauses": [
+          "TRAVEL-v2.1-12",
+          "clause_id",
+          "FAQ-v1.0-01"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 491,
+        "completion_tokens": 79
+      },
+      "done_ms": 6004.728
+    }
+  ]
+}

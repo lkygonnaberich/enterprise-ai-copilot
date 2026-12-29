@@ -1,0 +1,2088 @@
+openapi: 3.1.0
+info:
+  title: Enterprise Copilot
+  version: 0.4.0
+  description: 本地模拟制度与工单。x-stage 标识首次交付阶段，P2 保留原有 25 个操作。
+servers:
+  - url: /api/v1
+security:
+  - LocalBearer: []
+tags:
+  - {name: system, description: 健康状态与本地身份}
+  - {name: chat, description: 会话与流式消息}
+  - {name: knowledge, description: 可见知识与维护}
+  - {name: business, description: 草稿与工单}
+  - {name: audit, description: 工作流、反馈和评测}
+  - {name: collaboration, description: 本人复核、模拟投递与站内通知}
+paths:
+  /health:
+    get:
+      operationId: health
+      tags: [system]
+      summary: 服务、数据库、索引和真实模式
+      description: 匿名检查主库就绪状态。带本地登录凭证时检查凭证所属企业。
+      x-stage: P0
+      security: [{}, {LocalBearer: []}]
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+        default: {$ref: '#/components/responses/Failure'}
+  /demo/login:
+    post:
+      operationId: loginDemo
+      tags: [system]
+      summary: 仅本地显式开启的演示身份入口
+      x-stage: P0
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Login'}
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LoginResult'}
+        '403': {$ref: '#/components/responses/Failure'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /sessions:
+    get:
+      operationId: listSessions
+      tags: [chat]
+      summary: 列出本人会话
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SessionPage'}
+        default: {$ref: '#/components/responses/Failure'}
+    post:
+      operationId: createSession
+      tags: [chat]
+      summary: 新建独立会话
+      x-stage: P0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NewSession'}
+      responses:
+        '201':
+          description: 首次创建
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SessionHeader'}
+        default: {$ref: '#/components/responses/Failure'}
+  /sessions/{id}:
+    get:
+      operationId: getSession
+      tags: [chat]
+      summary: 恢复本人会话，历史消息按页返回
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SessionDetail'}
+        default: {$ref: '#/components/responses/Failure'}
+  /sessions/{id}/messages:
+    post:
+      operationId: sendMessage
+      tags: [chat]
+      summary: 提交消息或使用相同请求续读事件
+      description: 在同一会话版本中紧接制度咨询单独补充城市或日期，沿用其余查询条件并重新检索。咨询不修改费用草稿。明确另开任务时不继承。
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - $ref: '#/components/parameters/LastEventId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MessageInput'}
+      responses:
+        '200':
+          description: 已开流，按事件名查 x-event-schemas
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            text/event-stream:
+              schema: {type: string}
+              x-event-schemas:
+                run_started: {$ref: '#/components/schemas/RunStarted'}
+                tool_started: {$ref: '#/components/schemas/ToolStarted'}
+                tool_finished: {$ref: '#/components/schemas/ToolFinished'}
+                citation: {$ref: '#/components/schemas/CitationEvent'}
+                answer_delta: {$ref: '#/components/schemas/AnswerDelta'}
+                needs_input: {$ref: '#/components/schemas/NeedsInput'}
+                draft_ready: {$ref: '#/components/schemas/DraftReady'}
+                error: {$ref: '#/components/schemas/ErrorEvent'}
+                done: {$ref: '#/components/schemas/Done'}
+        '409': {$ref: '#/components/responses/Failure'}
+        '413': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        '503': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [knowledge]
+      summary: 员工只看可见的启用版本，管理员可查维护状态
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DocumentPage'}
+        default: {$ref: '#/components/responses/Failure'}
+    post:
+      operationId: uploadDocument
+      tags: [knowledge]
+      summary: 管理员上传或以新版本更新参考资料
+      x-stage: P1
+      x-role: knowledge_admin
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: {$ref: '#/components/schemas/Upload'}
+      responses:
+        '201':
+          description: 首次创建
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Document'}
+        '200':
+          description: 返回已有记录
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Document'}
+        '403': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        '413': {$ref: '#/components/responses/Failure'}
+        '415': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /documents/{id}/chunks:
+    get:
+      operationId: getChunks
+      tags: [knowledge]
+      summary: 按文档行 ID 查看可访问原文，可定位分块
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/ChunkId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ChunkPage'}
+        default: {$ref: '#/components/responses/Failure'}
+  /knowledge/search:
+    post:
+      operationId: searchKnowledge
+      tags: [knowledge]
+      summary: 在当前身份范围内检索及诊断实际模式
+      description: 未指定类别时，按识别出的一个或多个独立主题限定候选并补足查询中的制度词。显式 category 优先。结果仍按适用日、权限、用户指定的模式与条数上限筛选。
+      x-stage: P0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SearchInput'}
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SearchResult'}
+        '422': {$ref: '#/components/responses/Failure'}
+        '503': {$ref: '#/components/responses/Failure'}
+        '504': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /documents/{id}/reindex:
+    post:
+      operationId: reindexDocument
+      tags: [knowledge]
+      summary: 管理员重建索引
+      x-stage: P1
+      x-role: knowledge_admin
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '202':
+          description: 已接收，查询文档状态以确认完成
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Document'}
+        '403': {$ref: '#/components/responses/Failure'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /documents/{id}/deactivate:
+    post:
+      operationId: deactivateDocument
+      tags: [knowledge]
+      summary: 管理员停用版本，重复操作不重新启用
+      x-stage: P1
+      x-role: knowledge_admin
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Document'}
+        '403': {$ref: '#/components/responses/Failure'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /drafts:
+    get:
+      operationId: listDrafts
+      tags: [business]
+      summary: 本人草稿列表
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DraftPage'}
+        default: {$ref: '#/components/responses/Failure'}
+  /drafts/{id}:
+    get:
+      operationId: getDraft
+      tags: [business]
+      summary: 预览本人最新草稿，允许确认时返回预览引用
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DraftPreview'}
+        default: {$ref: '#/components/responses/Failure'}
+    patch:
+      operationId: patchDraft
+      tags: [business]
+      summary: 修改或显式重算，追加修订后需重新预览
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DraftEdit'}
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /drafts/{id}/cancel:
+    post:
+      operationId: cancelDraft
+      tags: [business]
+      summary: 取消本人草稿
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/VersionInput'}
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /drafts/{id}/confirm:
+    post:
+      operationId: confirmDraft
+      tags: [business]
+      summary: 本人确认最新预览，首次创建或安全取回唯一工单
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Confirmation'}
+      responses:
+        '201':
+          description: 首次创建
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Ticket'}
+        '200':
+          description: 返回已有记录
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Ticket'}
+        '401': {$ref: '#/components/responses/Failure'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        '503': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /tickets:
+    get:
+      operationId: listTickets
+      tags: [business]
+      summary: 查询本人工单列表
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TicketPage'}
+        default: {$ref: '#/components/responses/Failure'}
+  /tickets/{id}:
+    get:
+      operationId: getTicket
+      tags: [business]
+      summary: 查询本人工单和历史快照
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Ticket'}
+        default: {$ref: '#/components/responses/Failure'}
+  /feedback:
+    post:
+      operationId: saveFeedback
+      tags: [audit]
+      summary: 保存或更新本人运行反馈
+      x-stage: P0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackInput'}
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Feedback'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '422': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /runs:
+    get:
+      operationId: listRuns
+      tags: [audit]
+      summary: 查看本人运行历史
+      x-stage: P1
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RunPage'}
+        default: {$ref: '#/components/responses/Failure'}
+  /runs/{id}:
+    get:
+      operationId: getRun
+      tags: [audit]
+      summary: 查看本人执行状态和脱敏摘要
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Run'}
+        default: {$ref: '#/components/responses/Failure'}
+  /runs/{id}/cancel:
+    post:
+      operationId: cancelRun
+      tags: [audit]
+      summary: 显式停止本次运行，返回已落库状态
+      x-stage: P0
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Run'}
+        '404': {$ref: '#/components/responses/Failure'}
+        '409': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /skills:
+    get:
+      operationId: listSkills
+      tags: [audit]
+      summary: 只读展示工具契约，不提供任意执行入口
+      x-stage: P1
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SkillList'}
+        default: {$ref: '#/components/responses/Failure'}
+  /evaluations:
+    get:
+      operationId: listEvaluations
+      tags: [audit]
+      summary: 授权查看已脱敏的评测报告和未运行原因
+      x-stage: P1
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EvaluationPage'}
+        default: {$ref: '#/components/responses/Failure'}
+  /review/workflow:
+    get:
+      operationId: reviewWorkflow
+      tags:
+      - collaboration
+      summary: 读取本人的流程版本及当前企业
+      x-stage: P2
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlowHistory'
+        default:
+          $ref: '#/components/responses/Failure'
+    post:
+      operationId: saveReviewWorkflow
+      tags:
+      - collaboration
+      summary: 按基准版本另存复核图
+      x-stage: P2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveFlow'
+      responses:
+        '201':
+          description: 创建成功
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        default:
+          $ref: '#/components/responses/Failure'
+  /tickets/{id}/reviews:
+    get:
+      operationId: listReviews
+      tags:
+      - collaboration
+      summary: 本人单据最近二十次复核
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewList'
+        default:
+          $ref: '#/components/responses/Failure'
+    post:
+      operationId: reviewTicket
+      tags:
+      - collaboration
+      summary: 对已确认工单只读复核
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunReview'
+      responses:
+        '201':
+          description: 创建成功
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewRecord'
+        default:
+          $ref: '#/components/responses/Failure'
+  /tickets/{id}/sandbox:
+    get:
+      operationId: sandboxState
+      tags:
+      - collaboration
+      summary: 读取沙箱预览或投递状态
+      description: 已提交工单按原申请日从当前启用的受信条款复算。仅查看不会投递。原条款停用、冲突或申请日无法核对时不提供投递预览。
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SandboxState'
+        default:
+          $ref: '#/components/responses/Failure'
+    post:
+      operationId: sendSandbox
+      tags:
+      - collaboration
+      summary: 本人确认向本地沙箱投递
+      description: 首次授权在事务中复核原申请日、有效依据和最新复核记录。只有本人再次明确确认才生成投递事件。
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendSandbox'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        '201':
+          description: 创建成功
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        default:
+          $ref: '#/components/responses/Failure'
+  /tickets/{id}/sandbox/withdraw:
+    post:
+      operationId: recallSandbox
+      tags:
+      - collaboration
+      summary: 本人确认撤回模拟投递
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecallSandbox'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        default:
+          $ref: '#/components/responses/Failure'
+  /tickets/{id}/sandbox/retry:
+    post:
+      operationId: retrySandbox
+      tags:
+      - collaboration
+      summary: 仅重试未确认的本地事件
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetrySandbox'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delivery'
+        default:
+          $ref: '#/components/responses/Failure'
+  /inbox:
+    get:
+      operationId: listInbox
+      tags:
+      - collaboration
+      summary: 读取本人站内通知
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inbox'
+        default:
+          $ref: '#/components/responses/Failure'
+  /inbox/events:
+    get:
+      operationId: watchInbox
+      tags: [collaboration]
+      summary: 按本人及企业订阅站内通知变化
+      description: 建连和变更时只推送当前修订标识。客户端按需读取通知。连接限时，重连可直接比较当前标识。
+      x-stage: P2
+      parameters:
+        - name: seconds
+          in: query
+          description: 单次订阅秒数，0 表示只读取初始事件
+          schema: {type: integer, minimum: 0, maximum: 4, default: 4}
+      responses:
+        '200':
+          description: 本人收件箱实时同步提示
+          headers:
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            text/event-stream:
+              schema: {type: string}
+              x-event-schemas:
+                inbox_changed: {$ref: '#/components/schemas/InboxPulse'}
+        '429': {$ref: '#/components/responses/Failure'}
+        default: {$ref: '#/components/responses/Failure'}
+  /inbox/{id}/read:
+    post:
+      operationId: readNotification
+      tags:
+      - collaboration
+      summary: 幂等标记本人通知已读
+      x-stage: P2
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: 成功或返回已有状态
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+        default:
+          $ref: '#/components/responses/Failure'
+components:
+  securitySchemes:
+    LocalBearer:
+      type: http
+      scheme: bearer
+      description: 显式启用的本地演示令牌，不用于公网。
+  headers:
+    RequestId:
+      required: true
+      schema: {type: string}
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Id'}
+    Cursor:
+      name: cursor
+      in: query
+      schema: {type: string, maxLength: 512}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+    ChunkId:
+      name: chunk_id
+      in: query
+      schema: {$ref: '#/components/schemas/Id'}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, pattern: '^[a-zA-Z0-9_-]{16,128}$'}
+    LastEventId:
+      name: Last-Event-ID
+      in: header
+      description: 同一客户端请求最后完整处理的 seq，缺省从头读取。
+      schema: {type: integer, minimum: 0, default: 0}
+  responses:
+    Failure:
+      description: 开流前的统一错误，具体错误码和重试条件见 api.md。
+      headers:
+        X-Request-ID: {$ref: '#/components/headers/RequestId'}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Id:
+      type: string
+      pattern: '^[A-Za-z0-9_.-]{1,128}$'
+    Money:
+      type: string
+      pattern: '^(0|[1-9][0-9]{0,11})[.][0-9]{2}$'
+      examples: ['0.00', '499.50']
+    Price:
+      description: 单笔输入最多八位整数。汇总使用 Money。
+      allOf:
+        - {$ref: '#/components/schemas/Money'}
+        - {type: string, maxLength: 11}
+    Day: {type: string, format: date}
+    Instant: {type: string, format: date-time}
+    Mode: {type: string, enum: [demo, llm]}
+    Intent: {type: string, enum: [policy_qa, expense_review, trip_application, ticket_lookup, out_of_scope]}
+    State:
+      type: string
+      enum: [running, completed, needs_info, no_evidence, conflict, manual_review, out_of_scope, failed, cancelled, interrupted]
+    TextList: {type: array, items: {type: string}}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, request_id, retryable]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        request_id: {$ref: '#/components/schemas/Id'}
+        retryable: {type: boolean}
+        fields: {$ref: '#/components/schemas/TextList'}
+    Health:
+      type: object
+      additionalProperties: false
+      required: [service, database, index, configured_mode, actual_mode, embedding, rerank]
+      properties:
+        service: {type: string, enum: [ok, degraded, unavailable]}
+        database: {type: string, enum: [ok, unavailable]}
+        index: {type: string, enum: [ready, building, unavailable]}
+        configured_mode: {$ref: '#/components/schemas/Mode'}
+        actual_mode: {$ref: '#/components/schemas/Mode'}
+        embedding: {type: string, enum: [disabled, ready, unavailable]}
+        rerank: {type: string, enum: [disabled, ready, unavailable]}
+        model: {type: string}
+        retrieval: {type: string, enum: [bm25, vector, hybrid, rerank]}
+        degraded_reason: {type: string}
+    Login:
+      type: object
+      additionalProperties: false
+      required: [profile]
+      properties:
+        profile: {type: string, enum: [employee, knowledge_admin]}
+        tenant: {type: string, enum: [demo, branch], default: demo}
+    LoginResult:
+      type: object
+      additionalProperties: false
+      required: [access_token, token_type, expires_in, role, tenant]
+      properties:
+        tenant: {type: string, enum: [demo, branch]}
+        access_token: {type: string}
+        token_type: {type: string, const: Bearer}
+        expires_in: {type: integer, minimum: 1}
+        role: {type: string, enum: [employee, knowledge_admin]}
+    NewSession:
+      type: object
+      additionalProperties: false
+      properties:
+        title: {type: string, minLength: 1, maxLength: 100}
+    SessionHeader:
+      type: object
+      additionalProperties: false
+      required: [session_id, title, revision, updated_at]
+      properties:
+        session_id: {$ref: '#/components/schemas/Id'}
+        title: {type: string}
+        revision: {type: integer, minimum: 0}
+        updated_at: {$ref: '#/components/schemas/Instant'}
+    SessionDetail:
+      type: object
+      additionalProperties: false
+      required: [session, state, messages, next_cursor]
+      properties:
+        session: {$ref: '#/components/schemas/SessionHeader'}
+        state: {$ref: '#/components/schemas/TaskState'}
+        messages: {type: array, items: {$ref: '#/components/schemas/Message'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    TaskState:
+      type: object
+      additionalProperties: false
+      required: [task_id, intent, confirmed_fields, estimated_fields, missing, uncertain, changes, citation_refs, tool_refs, draft_id, draft_version, pending_action, last_run_id]
+      properties:
+        task_id: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        intent: {anyOf: [{$ref: '#/components/schemas/Intent'}, {type: 'null'}]}
+        confirmed_fields: {$ref: '#/components/schemas/Fields'}
+        estimated_fields: {$ref: '#/components/schemas/Fields'}
+        missing: {$ref: '#/components/schemas/TextList'}
+        uncertain: {$ref: '#/components/schemas/TextList'}
+        changes: {type: array, items: {$ref: '#/components/schemas/Change'}}
+        citation_refs: {type: array, items: {$ref: '#/components/schemas/Id'}}
+        tool_refs: {type: array, items: {type: string}}
+        draft_id: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        draft_version: {anyOf: [{type: integer, minimum: 1}, {type: 'null'}]}
+        pending_action: {type: string, enum: [none, clarify, preview, manual]}
+        last_run_id: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+    Change:
+      type: object
+      additionalProperties: false
+      required: [field, before, after, source]
+      properties:
+        field: {type: string}
+        before: {}
+        after: {}
+        source_message_id: {$ref: '#/components/schemas/Id'}
+        source: {type: string, enum: [message, form]}
+    Message:
+      type: object
+      additionalProperties: false
+      dependentSchemas:
+        draft_origin:
+          properties:
+            role: {const: assistant}
+      required: [message_id, run_id, role, body, created_at, citations]
+      properties:
+        message_id: {$ref: '#/components/schemas/Id'}
+        run_id: {$ref: '#/components/schemas/Id'}
+        role: {type: string, enum: [user, assistant]}
+        body: {type: string}
+        created_at: {$ref: '#/components/schemas/Instant'}
+        citations: {type: array, items: {$ref: '#/components/schemas/Citation'}}
+        summary: {$ref: '#/components/schemas/ExpenseSummary'}
+        actual_mode: {$ref: '#/components/schemas/Mode'}
+        degraded_reason: {type: string}
+        feedback_helpful: {type: boolean}
+        draft_origin:
+          type: object
+          description: 该回复当时产生的草稿及版本，来自同一次运行的 draft_ready 事件。不能据此确认。
+          additionalProperties: false
+          required: [draft_id, version]
+          properties:
+            draft_id: {$ref: '#/components/schemas/Id'}
+            version: {type: integer, minimum: 1}
+    MessageInput:
+      type: object
+      additionalProperties: false
+      required: [client_request_id, expected_revision, text]
+      properties:
+        client_request_id: {$ref: '#/components/schemas/Id'}
+        expected_revision: {type: integer, minimum: 0}
+        text: {type: string, minLength: 1, maxLength: 4000, pattern: '\S'}
+        start_new_task: {type: boolean, default: false}
+    Budget:
+      type: object
+      additionalProperties: false
+      required: [min_cny, max_cny]
+      properties:
+        min_cny: {$ref: '#/components/schemas/Price'}
+        max_cny: {$ref: '#/components/schemas/Price'}
+    Fields:
+      description: 只允许用户提供的业务字段。省略即保留，显式 null 清除。city 表示目的地。
+      type: object
+      additionalProperties: false
+      properties:
+        origin: {anyOf: [{type: string, minLength: 1, maxLength: 80}, {type: 'null'}]}
+        city: {anyOf: [{type: string, minLength: 1, maxLength: 80}, {type: 'null'}]}
+        start_date: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        end_date: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        purpose: {anyOf: [{type: string, minLength: 1, maxLength: 500}, {type: 'null'}]}
+        travel_days: {anyOf: [{type: integer, minimum: 1}, {type: 'null'}]}
+        budget: {anyOf: [{$ref: '#/components/schemas/Budget'}, {type: 'null'}]}
+        expense_scope: {anyOf: [{type: string, enum: [hotel, rail, hotel_and_rail]}, {type: 'null'}]}
+        check_in: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        check_out: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        hotel_nights: {anyOf: [{type: integer, minimum: 0, maximum: 366}, {type: 'null'}]}
+        hotel_rate_cny: {anyOf: [{$ref: '#/components/schemas/Price'}, {type: 'null'}]}
+        hotel_rates_cny: {anyOf: [{type: array, maxItems: 366, minItems: 1, items: {$ref: '#/components/schemas/Price'}}, {type: 'null'}]}
+        hotel_total_cny: {anyOf: [{$ref: '#/components/schemas/Price'}, {type: 'null'}]}
+        average_confirmed: {anyOf: [{type: boolean}, {type: 'null'}]}
+        allocation_confirmed: {anyOf: [{type: boolean}, {type: 'null'}], description: 已核对跨制度期间的均价分配}
+        rail_dates: {anyOf: [{type: array, minItems: 1, maxItems: 2, items: {$ref: '#/components/schemas/Day'}}, {type: 'null'}]}
+        train_round_trip_total_cny: {anyOf: [{$ref: '#/components/schemas/Price'}, {type: 'null'}]}
+        train_seat: {anyOf: [{type: string, enum: [second, other]}, {type: 'null'}]}
+        receipt_status: {anyOf: [{type: string, enum: [unknown, incomplete, declared_complete]}, {type: 'null'}]}
+        declared_materials: {anyOf: [{$ref: '#/components/schemas/TextList'}, {type: 'null'}]}
+    Night:
+      type: object
+      additionalProperties: false
+      required: [night_index, stay_date, as_of, paid_cny, cap_cny, within_cny, excess_cny, clause_id, formula]
+      properties:
+        night_index: {type: integer, minimum: 1}
+        stay_date: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        as_of: {$ref: '#/components/schemas/Day'}
+        paid_cny: {$ref: '#/components/schemas/Price'}
+        cap_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        within_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        excess_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        clause_id: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        formula: {type: string}
+    ExpenseSummary:
+      type: object
+      additionalProperties: false
+      required: [known_cny, within_cny, excess_cny, pending_cny, conditional_cny, condition, estimated, unknown_items, nights, rail_cny, rail_status]
+      description: 小计整组未知或整组有值。数值守恒由服务和数据库验证。条件估算必须同时给出前提。
+      allOf:
+        - if:
+            properties: {known_cny: {type: 'null'}}
+          then:
+            properties:
+              within_cny: {type: 'null'}
+              excess_cny: {type: 'null'}
+              pending_cny: {type: 'null'}
+          else:
+            properties:
+              within_cny: {type: string}
+              excess_cny: {type: string}
+              pending_cny: {type: string}
+        - if:
+            properties: {conditional_cny: {type: 'null'}}
+          then:
+            properties: {condition: {type: 'null'}}
+          else:
+            properties: {condition: {type: string, minLength: 1}}
+      properties:
+        known_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        within_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        excess_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        pending_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        conditional_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        condition: {anyOf: [{type: string}, {type: 'null'}]}
+        estimated: {type: boolean}
+        unknown_items: {$ref: '#/components/schemas/TextList'}
+        nights: {type: array, items: {$ref: '#/components/schemas/Night'}}
+        rail_cny: {anyOf: [{$ref: '#/components/schemas/Money'}, {type: 'null'}]}
+        rail_status: {type: string, enum: [unknown, not_in_scope, pending, estimated_within, manual, none]}
+    Materials:
+      type: object
+      additionalProperties: false
+      required: [required, declared, missing, unverified]
+      properties:
+        required: {$ref: '#/components/schemas/TextList'}
+        declared: {$ref: '#/components/schemas/TextList'}
+        missing: {$ref: '#/components/schemas/TextList'}
+        unverified: {$ref: '#/components/schemas/TextList'}
+    VersionInput:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        version: {type: integer, minimum: 1}
+    DraftEdit:
+      type: object
+      additionalProperties: false
+      required: [version]
+      oneOf:
+        - required: [patch]
+        - required: [recalculate]
+      properties:
+        version: {type: integer, minimum: 1}
+        patch: {$ref: '#/components/schemas/Fields', minProperties: 1}
+        recalculate: {type: boolean, const: true}
+    Draft:
+      type: object
+      additionalProperties: false
+      dependentSchemas:
+        recheck_reason:
+          properties:
+            needs_recheck: {const: true}
+            can_confirm: {const: false}
+      required: [draft_id, session_id, task_id, version, kind, status, route, needs_recheck, fields, missing, materials, summary, citations, can_confirm, updated_at]
+      if:
+        properties: {can_confirm: {const: true}}
+      then:
+        properties:
+          status: {const: active}
+          needs_recheck: {const: false}
+          route: {enum: [standard, exception]}
+          missing: {maxItems: 0}
+      properties:
+        draft_id: {$ref: '#/components/schemas/Id'}
+        session_id: {$ref: '#/components/schemas/Id'}
+        task_id: {$ref: '#/components/schemas/Id'}
+        version: {type: integer, minimum: 1}
+        kind: {type: string, enum: [expense_review, trip_application]}
+        status: {type: string, enum: [active, submitted, cancelled]}
+        route: {type: string, enum: [blocked, standard, exception]}
+        needs_recheck: {type: boolean}
+        recheck_reason:
+          type: string
+          enum: [interrupted, application_day_changed, policy_changed]
+          description: 仅需重算时提供。依次表示执行中断、上海申请日已变、制度或计算结果有变化。读取不会修改草稿版本。
+        fields: {$ref: '#/components/schemas/Fields'}
+        missing: {$ref: '#/components/schemas/TextList'}
+        materials: {$ref: '#/components/schemas/Materials'}
+        summary: {anyOf: [{$ref: '#/components/schemas/ExpenseSummary'}, {type: 'null'}]}
+        citations: {type: array, items: {$ref: '#/components/schemas/Citation'}}
+        can_confirm: {type: boolean}
+        updated_at: {$ref: '#/components/schemas/Instant'}
+    DraftPreview:
+      type: object
+      additionalProperties: false
+      required: [draft, preview_ref]
+      if:
+        properties:
+          draft: {properties: {can_confirm: {const: true}}}
+      then:
+        properties:
+          preview_ref: {$ref: '#/components/schemas/Id'}
+      else:
+        properties:
+          preview_ref: {type: 'null'}
+      properties:
+        draft: {$ref: '#/components/schemas/Draft'}
+        preview_ref: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+    Confirmation:
+      type: object
+      additionalProperties: false
+      required: [version, preview_ref, confirmed]
+      properties:
+        version: {type: integer, minimum: 1}
+        preview_ref: {$ref: '#/components/schemas/Id'}
+        confirmed: {type: boolean, const: true}
+    Ticket:
+      type: object
+      additionalProperties: false
+      required: [ticket_id, draft_id, draft_version, status, created_at, snapshot]
+      properties:
+        ticket_id: {$ref: '#/components/schemas/Id'}
+        draft_id: {$ref: '#/components/schemas/Id'}
+        draft_version: {type: integer, minimum: 1}
+        status: {type: string, enum: [pending_review, pending_manual_review]}
+        created_at: {$ref: '#/components/schemas/Instant'}
+        snapshot: {$ref: '#/components/schemas/TicketSnapshot'}
+    TicketSnapshot:
+      type: object
+      additionalProperties: false
+      required: [kind, fields, materials, summary, citations, confirmed_at, simulation]
+      properties:
+        kind: {type: string, enum: [expense_review, trip_application]}
+        fields: {$ref: '#/components/schemas/Fields'}
+        materials: {$ref: '#/components/schemas/Materials'}
+        summary: {anyOf: [{$ref: '#/components/schemas/ExpenseSummary'}, {type: 'null'}]}
+        citations: {type: array, items: {$ref: '#/components/schemas/Citation'}}
+        confirmed_at: {$ref: '#/components/schemas/Instant'}
+        simulation: {type: boolean, const: true}
+    Upload:
+      type: object
+      additionalProperties: false
+      required: [file, title, version, visibility, effective_from]
+      properties:
+        file: {type: string, format: binary}
+        title: {type: string, minLength: 1, maxLength: 200}
+        version: {$ref: '#/components/schemas/Id'}
+        visibility: {type: string, enum: [employees, admin]}
+        effective_from: {$ref: '#/components/schemas/Day'}
+        effective_to: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        replaces_id: {$ref: '#/components/schemas/Id'}
+    Document:
+      type: object
+      additionalProperties: false
+      required: [document_row_id, document_id, version, title, trust, visibility, status, clause_count, index_status]
+      properties:
+        document_row_id: {$ref: '#/components/schemas/Id'}
+        document_id: {$ref: '#/components/schemas/Id'}
+        version: {$ref: '#/components/schemas/Id'}
+        title: {type: string}
+        trust: {type: string, enum: [policy, reference]}
+        visibility: {type: string, enum: [employees, admin]}
+        status: {type: string, enum: [processing, active, inactive, failed]}
+        clause_count: {type: integer, minimum: 0}
+        index_status: {type: string, enum: [ready, building, failed, disabled]}
+        can_update: {type: boolean, description: 仅管理员可见，当前上传的参考资料可更新版本}
+        index_version: {type: string}
+        index_model: {type: string}
+        dimension: {type: integer, minimum: 1}
+        effective_from: {$ref: '#/components/schemas/Day'}
+        effective_to: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        last_error: {anyOf: [{type: string}, {type: 'null'}]}
+    Citation:
+      type: object
+      additionalProperties: false
+      required: [document_row_id, document_id, version, clause_id, chunk_id, source_path, content_hash, title, excerpt, effective_from, effective_to, as_of]
+      properties:
+        document_row_id: {$ref: '#/components/schemas/Id'}
+        document_id: {$ref: '#/components/schemas/Id'}
+        version: {$ref: '#/components/schemas/Id'}
+        clause_id: {$ref: '#/components/schemas/Id'}
+        chunk_id: {$ref: '#/components/schemas/Id'}
+        source_path: {type: string}
+        content_hash: {type: string, pattern: '^[0-9a-f]{64}$'}
+        title: {type: string}
+        excerpt: {type: string}
+        effective_from: {$ref: '#/components/schemas/Day'}
+        effective_to: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+        as_of: {$ref: '#/components/schemas/Day'}
+    Chunk:
+      type: object
+      additionalProperties: false
+      required: [chunk_id, clause_id, document_row_id, body, ordinal, effective_from, effective_to]
+      properties:
+        chunk_id: {$ref: '#/components/schemas/Id'}
+        clause_id: {$ref: '#/components/schemas/Id'}
+        document_row_id: {$ref: '#/components/schemas/Id'}
+        body: {type: string}
+        ordinal: {type: integer, minimum: 1}
+        effective_from: {$ref: '#/components/schemas/Day'}
+        effective_to: {anyOf: [{$ref: '#/components/schemas/Day'}, {type: 'null'}]}
+    SearchInput:
+      type: object
+      additionalProperties: false
+      required: [query]
+      properties:
+        query: {type: string, minLength: 1, maxLength: 1000}
+        city: {type: string}
+        category: {type: string, enum: [hotel, rail, claim, flow, faq]}
+        as_of: {$ref: '#/components/schemas/Day'}
+        mode: {type: string, enum: [bm25, vector, hybrid, rerank]}
+        limit: {type: integer, minimum: 1, maximum: 10, default: 5}
+    SearchHit:
+      type: object
+      additionalProperties: false
+      required: [rank, citation, scores]
+      properties:
+        rank: {type: integer, minimum: 1}
+        citation: {$ref: '#/components/schemas/Citation'}
+        scores: {type: object, minProperties: 1, additionalProperties: {type: number}}
+    SearchResult:
+      type: object
+      additionalProperties: false
+      required: [normalized_query, as_of, actual_mode, outcome, hits]
+      properties:
+        normalized_query: {type: string}
+        as_of: {$ref: '#/components/schemas/Day'}
+        actual_mode: {type: string, enum: [bm25, vector, hybrid, rerank]}
+        outcome: {type: string, enum: [matched, no_evidence, conflict]}
+        hits: {type: array, items: {$ref: '#/components/schemas/SearchHit'}}
+        degraded_reason: {type: string}
+    FeedbackInput:
+      type: object
+      additionalProperties: false
+      required: [run_id, helpful]
+      properties:
+        run_id: {$ref: '#/components/schemas/Id'}
+        helpful: {type: boolean}
+        issue_type: {type: string, enum: [incorrect, citation, missing, workflow, other]}
+        comment: {type: string, maxLength: 1000}
+    Feedback:
+      type: object
+      additionalProperties: false
+      required: [input, source, updated_at]
+      properties:
+        input: {$ref: '#/components/schemas/FeedbackInput'}
+        source: {type: string, enum: [demo, test, user]}
+        updated_at: {$ref: '#/components/schemas/Instant'}
+    ToolCall:
+      type: object
+      additionalProperties: false
+      required: [step, tool, status, duration_ms, summary]
+      properties:
+        step: {type: integer, minimum: 1}
+        tool: {type: string}
+        status: {type: string, enum: [ok, failed, cancelled]}
+        duration_ms: {type: integer, minimum: 0}
+        summary: {type: string}
+        parameters: {type: string}
+    ModelCall:
+      type: object
+      additionalProperties: false
+      required: [prompt, version, model, source, status, duration_ms]
+      properties:
+        prompt: {type: string}
+        version: {type: string}
+        model: {type: string}
+        source: {type: string, enum: [model, simulated]}
+        status: {type: string, enum: [ok, failed]}
+        duration_ms: {type: integer, minimum: 0}
+        tool: {type: string}
+        tool_call_id: {type: string}
+        paired: {type: boolean}
+        reason: {type: string}
+        prompt_tokens: {type: integer, minimum: 0}
+        completion_tokens: {type: integer, minimum: 0}
+    NodeTrace:
+      type: object
+      additionalProperties: false
+      required: [node, status, started_at, ended_at]
+      properties:
+        node: {type: string}
+        status: {type: string}
+        started_at: {$ref: '#/components/schemas/Instant'}
+        ended_at: {anyOf: [{$ref: '#/components/schemas/Instant'}, {type: 'null'}]}
+        reason: {type: string}
+    Run:
+      type: object
+      additionalProperties: false
+      required: [run_id, session_id, status, actual_mode, started_at, ended_at, last_seq, tools, nodes, citations]
+      properties:
+        run_id: {$ref: '#/components/schemas/Id'}
+        session_id: {$ref: '#/components/schemas/Id'}
+        status: {$ref: '#/components/schemas/State'}
+        actual_mode: {$ref: '#/components/schemas/Mode'}
+        started_at: {$ref: '#/components/schemas/Instant'}
+        ended_at: {anyOf: [{$ref: '#/components/schemas/Instant'}, {type: 'null'}]}
+        last_seq: {type: integer, minimum: 0}
+        tools: {type: array, items: {$ref: '#/components/schemas/ToolCall'}}
+        nodes: {type: array, items: {$ref: '#/components/schemas/NodeTrace'}}
+        citations: {type: array, items: {$ref: '#/components/schemas/Citation'}}
+        model_calls: {type: array, items: {$ref: '#/components/schemas/ModelCall'}}
+        intent: {$ref: '#/components/schemas/Intent'}
+        missing: {$ref: '#/components/schemas/TextList'}
+        feedback: {$ref: '#/components/schemas/Feedback'}
+        retrieval: {type: string, enum: [bm25, vector, hybrid, rerank]}
+        degraded_reason: {type: string}
+        error: {$ref: '#/components/schemas/Error'}
+    Skill:
+      type: object
+      additionalProperties: false
+      required: [name, description, input_schema, output_schema, model_callable, example, errors]
+      properties:
+        name: {type: string}
+        description: {type: string}
+        input_schema: {type: object, additionalProperties: true}
+        output_schema: {type: object, additionalProperties: true}
+        model_callable: {type: boolean}
+        precondition: {type: string}
+        example: {type: string}
+        errors: {$ref: '#/components/schemas/TextList'}
+    SkillList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Skill'}}
+    Evaluation:
+      type: object
+      additionalProperties: false
+      required: [evaluation_id, dataset_version, variant, sample_count, status, metrics, failed_sample_ids, created_at]
+      properties:
+        evaluation_id: {$ref: '#/components/schemas/Id'}
+        dataset_version: {type: string}
+        variant: {type: string, enum: [B0, V0, V1, V2, V3, workflow]}
+        sample_count: {type: integer, minimum: 0}
+        status: {type: string, enum: [completed, failed, not_run]}
+        metrics: {type: object, additionalProperties: {type: [number, 'null']}}
+        failed_sample_ids: {$ref: '#/components/schemas/TextList'}
+        created_at: {$ref: '#/components/schemas/Instant'}
+        reason: {type: string}
+        config_summary: {type: string}
+        source: {type: string, enum: [offline, model, simulated]}
+        split: {type: string, enum: [dev, test, all]}
+        tag: {type: string}
+        denominators: {type: object, additionalProperties: {type: integer, minimum: 0}}
+        failures:
+          type: array
+          items:
+            type: object
+            required: [sample_id, stage, reason]
+            additionalProperties: false
+            properties:
+              sample_id: {$ref: '#/components/schemas/Id'}
+              stage: {type: string}
+              reason: {type: string}
+              query: {type: string}
+              expected: {type: string}
+              actual: {type: string}
+    SessionPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/SessionHeader'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    DocumentPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Document'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    ChunkPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Chunk'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    DraftPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Draft'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    TicketPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Ticket'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    RunPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Run'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    EvaluationPage:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Evaluation'}}
+        next_cursor: {anyOf: [{type: string}, {type: 'null'}]}
+    EventBase:
+      type: object
+      required: [run_id, seq]
+      properties:
+        run_id: {$ref: '#/components/schemas/Id'}
+        seq: {type: integer, minimum: 1}
+    RunStarted:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [actual_mode]
+      properties:
+        actual_mode: {$ref: '#/components/schemas/Mode'}
+    ToolStarted:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [tool, step]
+      properties:
+        tool: {type: string}
+        step: {type: integer, minimum: 1}
+    ToolFinished:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [tool, step, status, duration_ms, result]
+      properties:
+        tool: {type: string}
+        step: {type: integer, minimum: 1}
+        status: {type: string, enum: [ok, failed, cancelled]}
+        duration_ms: {type: integer, minimum: 0}
+        result: {type: object, description: 仅允许已脱敏的工具输出摘要}
+    CitationEvent:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [citation]
+      properties:
+        citation: {$ref: '#/components/schemas/Citation'}
+    AnswerDelta:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [text]
+      properties:
+        text: {type: string}
+    NeedsInput:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [missing, question]
+      properties:
+        missing: {$ref: '#/components/schemas/TextList'}
+        question: {type: string}
+    DraftReady:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [draft_id, version, can_confirm, route]
+      if:
+        properties: {can_confirm: {const: true}}
+      then:
+        properties: {route: {enum: [standard, exception]}}
+      properties:
+        draft_id: {$ref: '#/components/schemas/Id'}
+        version: {type: integer, minimum: 1}
+        can_confirm: {type: boolean}
+        route: {type: string, enum: [blocked, standard, exception]}
+    ErrorEvent:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [error]
+      properties:
+        error: {$ref: '#/components/schemas/Error'}
+    Done:
+      allOf:
+        - {$ref: '#/components/schemas/EventBase'}
+      type: object
+      unevaluatedProperties: false
+      required: [status, revision, actual_mode, missing]
+      properties:
+        status: {allOf: [{$ref: '#/components/schemas/State'}, {not: {const: running}}]}
+        revision: {type: integer, minimum: 0}
+        actual_mode: {$ref: '#/components/schemas/Mode'}
+        missing: {$ref: '#/components/schemas/TextList'}
+        degraded_reason: {type: string}
+    Revision:
+      additionalProperties: false
+      properties:
+        layout:
+          enum:
+          - serial
+          - parallel
+          type: string
+        nodes:
+          allOf:
+          - contains:
+              const: policy
+          - contains:
+              const: materials
+          items:
+            enum:
+            - policy
+            - materials
+            - itinerary
+            type: string
+          maxItems: 3
+          minItems: 2
+          type: array
+          uniqueItems: true
+        version:
+          minimum: 0
+          type: integer
+        saved_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - layout
+      - nodes
+      - version
+      - saved_at
+      type: object
+    FlowHistory:
+      additionalProperties: false
+      properties:
+        tenant:
+          enum:
+          - demo
+          - branch
+          type: string
+        database:
+          enum:
+          - sqlite
+          - postgresql
+          type: string
+        cache:
+          enum:
+          - disabled
+          - ready
+          - unavailable
+          type: string
+        versions:
+          items:
+            $ref: '#/components/schemas/Revision'
+          type: array
+      required:
+      - tenant
+      - database
+      - cache
+      - versions
+      type: object
+    SaveFlow:
+      additionalProperties: false
+      properties:
+        layout:
+          enum:
+          - serial
+          - parallel
+          type: string
+        nodes:
+          allOf:
+          - contains:
+              const: policy
+          - contains:
+              const: materials
+          items:
+            enum:
+            - policy
+            - materials
+            - itinerary
+            type: string
+          maxItems: 3
+          minItems: 2
+          type: array
+          uniqueItems: true
+        expected_version:
+          minimum: 0
+          type: integer
+      required:
+      - layout
+      - nodes
+      - expected_version
+      type: object
+    Check:
+      additionalProperties: false
+      properties:
+        tool:
+          enum:
+          - evidence_window
+          - reconcile_amounts
+          - coverage
+          - receipt_scope
+          - travel_dates
+          type: string
+        level:
+          enum:
+          - ok
+          - note
+          - manual
+          - blocked
+          type: string
+        detail:
+          type: string
+      required:
+      - tool
+      - level
+      - detail
+      type: object
+    ReviewRecord:
+      additionalProperties: false
+      properties:
+        workflow_version:
+          minimum: 0
+          type: integer
+        strategy:
+          enum:
+          - single
+          - team
+          type: string
+        review_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        ticket_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        draft_version:
+          exclusiveMinimum: 0
+          type: integer
+        layout:
+          enum:
+          - serial
+          - parallel
+          type: string
+        traces:
+          items:
+            $ref: '#/components/schemas/ReviewerTrace'
+          type: array
+        verdict:
+          enum:
+          - clear
+          - manual
+          - blocked
+          - failed
+          type: string
+        elapsed_ms:
+          minimum: 0
+          type: integer
+        created_at:
+          type: string
+      required:
+      - workflow_version
+      - strategy
+      - review_id
+      - ticket_id
+      - draft_version
+      - layout
+      - traces
+      - verdict
+      - elapsed_ms
+      - created_at
+      type: object
+    ReviewerTrace:
+      additionalProperties: false
+      properties:
+        node:
+          enum:
+          - policy
+          - materials
+          - itinerary
+          type: string
+        planner:
+          enum:
+          - direct
+          - rules
+          - model
+          - simulated
+          type: string
+        transport:
+          enum:
+          - local
+          - mcp
+          type: string
+        checks:
+          items:
+            $ref: '#/components/schemas/Check'
+          type: array
+        elapsed_ms:
+          minimum: 0
+          type: integer
+        model_requests:
+          minimum: 0
+          type: integer
+        input_tokens:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+        output_tokens:
+          anyOf:
+          - minimum: 0
+            type: integer
+          - type: 'null'
+        error:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - node
+      - planner
+      - transport
+      - checks
+      - elapsed_ms
+      - model_requests
+      - input_tokens
+      - output_tokens
+      - error
+      type: object
+    ReviewList:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ReviewRecord'
+          type: array
+      required:
+      - items
+      type: object
+    RunReview:
+      additionalProperties: false
+      properties:
+        workflow_version:
+          minimum: 0
+          type: integer
+        strategy:
+          enum:
+          - single
+          - team
+          type: string
+      required:
+      - workflow_version
+      - strategy
+      type: object
+    AuditEntry:
+      additionalProperties: false
+      properties:
+        sequence:
+          exclusiveMinimum: 0
+          type: integer
+        action:
+          enum:
+          - submit
+          - withdraw
+          type: string
+        channel:
+          enum:
+          - finance
+          - inbox
+          type: string
+        state:
+          enum:
+          - queued
+          - received
+          - retry
+          type: string
+        created_at:
+          type: string
+      required:
+      - sequence
+      - action
+      - channel
+      - state
+      - created_at
+      type: object
+    Delivery:
+      additionalProperties: false
+      properties:
+        delivery_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        ticket_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        review_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        amount_cny:
+          pattern: ^(0|[1-9][0-9]{0,11})[.][0-9]{2}$
+          type: string
+        status:
+          enum:
+          - sending
+          - received
+          - withdrawing
+          - withdrawn
+          type: string
+        events:
+          items:
+            $ref: '#/components/schemas/DeliveryEvent'
+          type: array
+        audit:
+          items:
+            $ref: '#/components/schemas/AuditEntry'
+          type: array
+        created_at:
+          type: string
+      required:
+      - delivery_id
+      - ticket_id
+      - review_id
+      - amount_cny
+      - status
+      - events
+      - audit
+      - created_at
+      type: object
+    DeliveryEvent:
+      additionalProperties: false
+      properties:
+        event_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        action:
+          enum:
+          - submit
+          - withdraw
+          type: string
+        channel:
+          enum:
+          - finance
+          - inbox
+          type: string
+        state:
+          enum:
+          - queued
+          - received
+          - retry
+          type: string
+        attempts:
+          minimum: 0
+          type: integer
+        receipt_id:
+          anyOf:
+          - pattern: ^[A-Za-z0-9_.-]{1,128}$
+            type: string
+          - type: 'null'
+        updated_at:
+          type: string
+      required:
+      - event_id
+      - action
+      - channel
+      - state
+      - attempts
+      - receipt_id
+      - updated_at
+      type: object
+    SandboxPreview:
+      additionalProperties: false
+      properties:
+        review_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        preview_ref:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        amount_cny:
+          pattern: ^(0|[1-9][0-9]{0,11})[.][0-9]{2}$
+          type: string
+        ticket_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        draft_version:
+          exclusiveMinimum: 0
+          type: integer
+        workflow_version:
+          minimum: 0
+          type: integer
+      required:
+      - review_id
+      - preview_ref
+      - amount_cny
+      - ticket_id
+      - draft_version
+      - workflow_version
+      type: object
+    SandboxState:
+      additionalProperties: false
+      properties:
+        preview:
+          anyOf:
+          - $ref: '#/components/schemas/SandboxPreview'
+          - type: 'null'
+        delivery:
+          anyOf:
+          - $ref: '#/components/schemas/Delivery'
+          - type: 'null'
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - preview
+      - delivery
+      - reason
+      type: object
+    SendSandbox:
+      additionalProperties: false
+      properties:
+        confirmed:
+          const: true
+          type: boolean
+        review_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        preview_ref:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+      required:
+      - confirmed
+      - review_id
+      - preview_ref
+      type: object
+    RecallSandbox:
+      additionalProperties: false
+      properties:
+        confirmed:
+          const: true
+          type: boolean
+        delivery_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+      required:
+      - confirmed
+      - delivery_id
+      type: object
+    RetrySandbox:
+      additionalProperties: false
+      properties:
+        delivery_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+      required:
+      - delivery_id
+      type: object
+    Notification:
+      additionalProperties: false
+      properties:
+        notification_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        ticket_id:
+          pattern: ^[A-Za-z0-9_.-]{1,128}$
+          type: string
+        action:
+          enum:
+          - submit
+          - withdraw
+          type: string
+        created_at:
+          type: string
+        read_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - notification_id
+      - ticket_id
+      - action
+      - created_at
+      - read_at
+      type: object
+    InboxPulse:
+      type: object
+      additionalProperties: false
+      required: [revision]
+      properties:
+        revision:
+          type: string
+          pattern: '^pulse_[0-9a-f]{24}$'
+    Inbox:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Notification'
+          type: array
+        unread:
+          minimum: 0
+          type: integer
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - items
+      - unread
+      - next_cursor
+      type: object

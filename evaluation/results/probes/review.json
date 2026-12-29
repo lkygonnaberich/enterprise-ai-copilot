@@ -1,0 +1,1940 @@
+{
+  "started_at": "2026-12-27T14:15:35.191421Z",
+  "python": "3.11.18",
+  "mcp": "1.30.0",
+  "planner_version": "1.0",
+  "model": "qwen3-1.7b",
+  "source": "model",
+  "stdio": {
+    "protocol": "2025-11-25",
+    "allowed": [
+      "coverage",
+      "receipt_scope"
+    ],
+    "result": "note",
+    "write_denied": true
+  },
+  "rows": [
+    {
+      "sample": "edit",
+      "variant": "single",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_35645ed7d21b8f3cb4b35f44",
+        "ticket_id": "EC-65FCCFD8F44D",
+        "draft_version": 4,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 1820.00 元，标准内 1820.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 4 项，已声明 4 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.839117Z"
+      },
+      "http_ms": 16.975
+    },
+    {
+      "sample": "over",
+      "variant": "single",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_2483c4931dedbbb02c1b13de",
+        "ticket_id": "EC-32B7A6C61323",
+        "draft_version": 3,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 2160.00 元，标准内 1860.00 元，超标 300.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 6 项，已声明 4 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.850455Z"
+      },
+      "http_ms": 9.355
+    },
+    {
+      "sample": "boundary",
+      "variant": "single",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_5319fccc7f65ab3855b4f2ca",
+        "ticket_id": "EC-0ED1CB805D28",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，无交通支出。实付 960.00 元，标准内 930.00 元，超标 30.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 4 项，已声明 2 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.859114Z"
+      },
+      "http_ms": 8.316
+    },
+    {
+      "sample": "hotel",
+      "variant": "single",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_f8c727d355e9ca414b37cf07",
+        "ticket_id": "EC-25E28786F364",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，无交通支出。实付 999.00 元，标准内 999.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.867210Z"
+      },
+      "http_ms": 9.616
+    },
+    {
+      "sample": "rail",
+      "variant": "single",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_13e48e50f173d99b111f1570",
+        "ticket_id": "EC-1CCA716552EE",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "0 晚住宿，交通合计 860.00 元计一次。实付 860.00 元，标准内 860.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.876757Z"
+      },
+      "http_ms": 9.218
+    },
+    {
+      "sample": "budget",
+      "variant": "single",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "single",
+        "review_id": "review_62c27baabf050605790f3f12",
+        "ticket_id": "EC-1781F4A1DA42",
+        "draft_version": 2,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 1 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "这是事前预算申请，未发生实际报销。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 0 项，已声明 0 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "出差申请无需在此核对实付票据。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "direct",
+            "transport": "local",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 0,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 0,
+        "created_at": "2026-12-27T14:15:37.886345Z"
+      },
+      "http_ms": 8.181
+    },
+    {
+      "sample": "edit",
+      "variant": "serial",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_dbef6d2bb81417dd7539a599",
+        "ticket_id": "EC-65FCCFD8F44D",
+        "draft_version": 4,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 1820.00 元，标准内 1820.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 24,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 4 项，已声明 4 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 19,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 11,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 55,
+        "created_at": "2026-12-27T14:15:38.077949Z"
+      },
+      "http_ms": 85.893
+    },
+    {
+      "sample": "over",
+      "variant": "serial",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_820dd2bda522a8957de8cbce",
+        "ticket_id": "EC-32B7A6C61323",
+        "draft_version": 3,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 2160.00 元，标准内 1860.00 元，超标 300.00 元，待核 0.00 元。"
+              },
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              }
+            ],
+            "elapsed_ms": 23,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 6 项，已声明 4 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 15,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 10,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 49,
+        "created_at": "2026-12-27T14:15:38.150732Z"
+      },
+      "http_ms": 58.651
+    },
+    {
+      "sample": "boundary",
+      "variant": "serial",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_dbdb0a6966d3c66aea240ce6",
+        "ticket_id": "EC-0ED1CB805D28",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，无交通支出。实付 960.00 元，标准内 930.00 元，超标 30.00 元，待核 0.00 元。"
+              },
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              }
+            ],
+            "elapsed_ms": 20,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 4 项，已声明 2 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 17,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 11,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 48,
+        "created_at": "2026-12-27T14:15:38.209713Z"
+      },
+      "http_ms": 60.63
+    },
+    {
+      "sample": "hotel",
+      "variant": "serial",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_94468a969974ed1b250b5b56",
+        "ticket_id": "EC-25E28786F364",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，无交通支出。实付 999.00 元，标准内 999.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 17,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 16,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 14,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 47,
+        "created_at": "2026-12-27T14:15:38.269899Z"
+      },
+      "http_ms": 57.787
+    },
+    {
+      "sample": "rail",
+      "variant": "serial",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_b09c3e8b1d6d437e863e7268",
+        "ticket_id": "EC-1CCA716552EE",
+        "draft_version": 1,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "0 晚住宿，交通合计 860.00 元计一次。实付 860.00 元，标准内 860.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 19,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 20,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 13,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 52,
+        "created_at": "2026-12-27T14:15:38.331745Z"
+      },
+      "http_ms": 64.394
+    },
+    {
+      "sample": "budget",
+      "variant": "serial",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 1,
+        "strategy": "team",
+        "review_id": "review_fed320f2692d16a7212c4827",
+        "ticket_id": "EC-1781F4A1DA42",
+        "draft_version": 2,
+        "layout": "serial",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 1 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "这是事前预算申请，未发生实际报销。"
+              }
+            ],
+            "elapsed_ms": 18,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "出差申请无需在此核对实付票据。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 0 项，已声明 0 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 19,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 11,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 48,
+        "created_at": "2026-12-27T14:15:38.392044Z"
+      },
+      "http_ms": 62.326
+    },
+    {
+      "sample": "edit",
+      "variant": "parallel",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_362acec1001779315205c648",
+        "ticket_id": "EC-65FCCFD8F44D",
+        "draft_version": 4,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 1820.00 元，标准内 1820.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 49,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 4 项，已声明 4 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 38,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 28,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 50,
+        "created_at": "2026-12-27T14:15:38.586120Z"
+      },
+      "http_ms": 66.372
+    },
+    {
+      "sample": "over",
+      "variant": "parallel",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_3adfe91414aa5e6078ca3157",
+        "ticket_id": "EC-32B7A6C61323",
+        "draft_version": 3,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 2160.00 元，标准内 1860.00 元，超标 300.00 元，待核 0.00 元。"
+              },
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              }
+            ],
+            "elapsed_ms": 48,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 6 项，已声明 4 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 42,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 30,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 49,
+        "created_at": "2026-12-27T14:15:38.648128Z"
+      },
+      "http_ms": 63.73
+    },
+    {
+      "sample": "boundary",
+      "variant": "parallel",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_26546aa82305bbb2a0a1bad2",
+        "ticket_id": "EC-0ED1CB805D28",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，无交通支出。实付 960.00 元，标准内 930.00 元，超标 30.00 元，待核 0.00 元。"
+              },
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              }
+            ],
+            "elapsed_ms": 43,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 4 项，已声明 2 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 35,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 24,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 43,
+        "created_at": "2026-12-27T14:15:38.706145Z"
+      },
+      "http_ms": 56.811
+    },
+    {
+      "sample": "hotel",
+      "variant": "parallel",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_a35b52076b9055b056c6eccc",
+        "ticket_id": "EC-25E28786F364",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，无交通支出。实付 999.00 元，标准内 999.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 50,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 40,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 28,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 50,
+        "created_at": "2026-12-27T14:15:38.772113Z"
+      },
+      "http_ms": 66.125
+    },
+    {
+      "sample": "rail",
+      "variant": "parallel",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_87af26e7a119807810d6f44c",
+        "ticket_id": "EC-1CCA716552EE",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "0 晚住宿，交通合计 860.00 元计一次。实付 860.00 元，标准内 860.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 59,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 51,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 37,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 59,
+        "created_at": "2026-12-27T14:15:38.845571Z"
+      },
+      "http_ms": 80.208
+    },
+    {
+      "sample": "budget",
+      "variant": "parallel",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_bc989fb3e5b2717d6ffc23c6",
+        "ticket_id": "EC-1781F4A1DA42",
+        "draft_version": 2,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 1 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "这是事前预算申请，未发生实际报销。"
+              }
+            ],
+            "elapsed_ms": 48,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "出差申请无需在此核对实付票据。"
+              },
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 0 项，已声明 0 项，仍缺 0 项。"
+              }
+            ],
+            "elapsed_ms": 40,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 30,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 49,
+        "created_at": "2026-12-27T14:15:38.936040Z"
+      },
+      "http_ms": 80.662
+    },
+    {
+      "sample": "edit",
+      "variant": "model",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_1c56089feb6717f3f7d0c806",
+        "ticket_id": "EC-65FCCFD8F44D",
+        "draft_version": 4,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 1820.00 元，标准内 1820.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 6381,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 4 项，已声明 4 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 4088,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 19,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 6381,
+        "created_at": "2026-12-27T14:15:45.482278Z"
+      },
+      "http_ms": 6401.037
+    },
+    {
+      "sample": "over",
+      "variant": "model",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_5464a277f1c2ca1dd6b80f31",
+        "ticket_id": "EC-32B7A6C61323",
+        "draft_version": 3,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 6 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，交通合计 860.00 元计一次。实付 2160.00 元，标准内 1860.00 元，超标 300.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 1608,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 6 项，已声明 4 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "4 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 3175,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 11,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 3185,
+        "created_at": "2026-12-27T14:15:48.684352Z"
+      },
+      "http_ms": 3194.526
+    },
+    {
+      "sample": "boundary",
+      "variant": "model",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_332f001d419bd3a8b0c8d1b5",
+        "ticket_id": "EC-0ED1CB805D28",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "2 晚住宿，无交通支出。实付 960.00 元，标准内 930.00 元，超标 30.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 3181,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "manual",
+                "detail": "需要 4 项，已声明 2 项，仍缺 2 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 1118,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 137,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 3181,
+        "created_at": "2026-12-27T14:15:51.874614Z"
+      },
+      "http_ms": 3190.569
+    },
+    {
+      "sample": "hotel",
+      "variant": "model",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_7569f3c98b93096447da08af",
+        "ticket_id": "EC-25E28786F364",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "2 晚住宿，无交通支出。实付 999.00 元，标准内 999.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 1566,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 3059,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 15,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 3070,
+        "created_at": "2026-12-27T14:15:54.954013Z"
+      },
+      "http_ms": 3080.253
+    },
+    {
+      "sample": "rail",
+      "variant": "model",
+      "expected": "clear",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_e56a81e27042cb9e22cfdc43",
+        "ticket_id": "EC-1CCA716552EE",
+        "draft_version": 1,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 4 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "ok",
+                "detail": "0 晚住宿，交通合计 860.00 元计一次。实付 860.00 元，标准内 860.00 元，超标 0.00 元，待核 0.00 元。"
+              }
+            ],
+            "elapsed_ms": 2993,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 2 项，已声明 2 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "2 项材料来自本人声明，未验真。"
+              }
+            ],
+            "elapsed_ms": 915,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 13,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "clear",
+        "elapsed_ms": 2993,
+        "created_at": "2026-12-27T14:15:57.958334Z"
+      },
+      "http_ms": 3004.169
+    },
+    {
+      "sample": "budget",
+      "variant": "model",
+      "expected": "manual",
+      "record": {
+        "workflow_version": 2,
+        "strategy": "team",
+        "review_id": "review_0872d8916dd92a907927257b",
+        "ticket_id": "EC-1781F4A1DA42",
+        "draft_version": 2,
+        "layout": "parallel",
+        "traces": [
+          {
+            "node": "policy",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "evidence_window",
+                "level": "ok",
+                "detail": "核对 1 条引用，适用日均在当时的有效期内。"
+              },
+              {
+                "tool": "reconcile_amounts",
+                "level": "manual",
+                "detail": "这是事前预算申请，未发生实际报销。"
+              }
+            ],
+            "elapsed_ms": 1531,
+            "model_requests": 1,
+            "input_tokens": 125,
+            "output_tokens": 8,
+            "error": null
+          },
+          {
+            "node": "materials",
+            "planner": "model",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "coverage",
+                "level": "ok",
+                "detail": "需要 0 项，已声明 0 项，仍缺 0 项。"
+              },
+              {
+                "tool": "receipt_scope",
+                "level": "note",
+                "detail": "出差申请无需在此核对实付票据。"
+              }
+            ],
+            "elapsed_ms": 2972,
+            "model_requests": 1,
+            "input_tokens": 114,
+            "output_tokens": 6,
+            "error": null
+          },
+          {
+            "node": "itinerary",
+            "planner": "rules",
+            "transport": "mcp",
+            "checks": [
+              {
+                "tool": "travel_dates",
+                "level": "ok",
+                "detail": "行程起止、住宿和已提供的乘车日期一致。"
+              }
+            ],
+            "elapsed_ms": 13,
+            "model_requests": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "error": null
+          }
+        ],
+        "verdict": "manual",
+        "elapsed_ms": 2984,
+        "created_at": "2026-12-27T14:16:00.954596Z"
+      },
+      "http_ms": 2997.26
+    }
+  ],
+  "finished_at": "2026-12-27T14:16:00.967990Z"
+}

@@ -1,0 +1,40 @@
+# 由 scripts/services.py 从本机私有配置启动。核心应用和离线容器均不依赖这两个服务。
+services:
+  database:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: copilot_init
+      POSTGRES_PASSWORD: ${P2_INIT:?use scripts/services.py}
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:${P2_DB_PORT:?}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "copilot_init", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  cache:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    environment:
+      REDISCLI_AUTH: ${P2_CACHE:?use scripts/services.py}
+    ports:
+      - "127.0.0.1:${P2_CACHE_PORT:?}:6379"
+    tmpfs:
+      - /tmp:size=8m,mode=1777,nosuid,nodev,noexec
+    command:
+      - sh
+      - -ec
+      - |
+        umask 077
+        printf 'user default off\nuser reports on >%s ~copilot:p2:* +ping +get +set +client|setinfo\n' "$$REDISCLI_AUTH" > /tmp/copilot.acl
+        chown redis:redis /tmp/copilot.acl
+        exec docker-entrypoint.sh redis-server --aclfile /tmp/copilot.acl --save '' --appendonly no --maxmemory 64mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --user reports ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pg-data:

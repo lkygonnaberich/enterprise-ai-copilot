@@ -1,0 +1,119 @@
+{
+  "TRAVEL-v2.0-12": {
+    "label": "模拟制度",
+    "document_id": "TRAVEL",
+    "version": "v2.0",
+    "clause_id": "TRAVEL-v2.0-12",
+    "chunk_id": "TRAVEL-v2.0-12-01",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-09-30",
+    "source_path": "knowledge/policies.json#/TRAVEL-v2.0-12",
+    "scope": "domestic_single_employee",
+    "title": "差旅管理办法 · 第十二条 · 住宿上限",
+    "text": "普通员工境内单人出差，按每晚含税实付与当晚所在城市上限中的较低者预审。下列城市金额单位为人民币元/晚，低价夜不得抵消高价夜。",
+    "limits_cny": {
+      "深圳": "450.00",
+      "上海": "500.00",
+      "长沙": "320.00",
+      "武汉": "330.00"
+    },
+    "content_hash": "f10043ccc0d29f0eb6740ccef29303f05fb7397e443fb382e83f1d32106348c2"
+  },
+  "TRAVEL-v2.1-12": {
+    "label": "模拟制度",
+    "document_id": "TRAVEL",
+    "version": "v2.1",
+    "clause_id": "TRAVEL-v2.1-12",
+    "chunk_id": "TRAVEL-v2.1-12-01",
+    "effective_from": "2026-10-01",
+    "effective_to": null,
+    "source_path": "knowledge/policies.json#/TRAVEL-v2.1-12",
+    "scope": "domestic_single_employee",
+    "title": "差旅管理办法 · 第十二条 · 住宿上限",
+    "text": "普通员工境内单人出差，按每晚含税实付与当晚所在城市上限中的较低者预审。下列城市金额单位为人民币元/晚，低价夜不得抵消高价夜。",
+    "limits_cny": {
+      "深圳": "500.00",
+      "上海": "550.00",
+      "长沙": "350.00",
+      "武汉": "380.00"
+    },
+    "content_hash": "2c99878f454e8d0256d2a405026b524fd2a30a54b430742ec56d3e3f5067d702"
+  },
+  "RAIL-v1.0-04": {
+    "label": "模拟制度",
+    "document_id": "RAIL",
+    "version": "v1.0",
+    "clause_id": "RAIL-v1.0-04",
+    "chunk_id": "RAIL-v1.0-04-01",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "source_path": "knowledge/policies.json#/RAIL-v1.0-04",
+    "scope": "domestic_single_employee",
+    "title": "交通管理办法 · 第四条 · 高铁席别",
+    "text": "高铁二等座按有效票据实付额预审。其他席别交人工判断。席别未提供时须追问，往返合计只计一次。",
+    "eligible_seat": "second",
+    "other_seats": "manual",
+    "content_hash": "c1c5e4682bc5c47181d715cf25b38f70c07fdb5eef090d09df40117d082db52b"
+  },
+  "CLAIM-v1.0-08": {
+    "label": "模拟制度",
+    "document_id": "CLAIM",
+    "version": "v1.0",
+    "clause_id": "CLAIM-v1.0-08",
+    "chunk_id": "CLAIM-v1.0-08-01",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "source_path": "knowledge/policies.json#/CLAIM-v1.0-08",
+    "scope": "domestic_single_employee",
+    "title": "报销资料清单 · 第八条 · 普通凭证和例外材料",
+    "text": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。",
+    "materials": {
+      "hotel": [
+        "invoice",
+        "stay_details"
+      ],
+      "rail": [
+        "itinerary",
+        "fare_proof"
+      ],
+      "exception": [
+        "explanation",
+        "manager_approval"
+      ]
+    },
+    "content_hash": "5f7f3eb2858377bee512d359ca48627632e502dddc6e65c871bfe46249d23beb"
+  },
+  "FLOW-v1.0-03": {
+    "label": "模拟制度",
+    "document_id": "FLOW",
+    "version": "v1.0",
+    "clause_id": "FLOW-v1.0-03",
+    "chunk_id": "FLOW-v1.0-03-01",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "source_path": "knowledge/policies.json#/FLOW-v1.0-03",
+    "scope": "domestic_single_employee",
+    "title": "申请流程 · 第三条 · 本地模拟工单",
+    "text": "本人明确确认后，普通申请进入待审核，超标例外进入待人工复核。工单不产生真实审批结果或付款。",
+    "routes": {
+      "standard": "pending_review",
+      "exception": "pending_manual_review"
+    },
+    "content_hash": "e5feebe2f1d5e501f49d743ac44fc2134eee376307e69517c6ba13b4b3bf8ad7"
+  },
+  "FAQ-v1.0-01": {
+    "label": "模拟制度",
+    "document_id": "FAQ",
+    "version": "v1.0",
+    "clause_id": "FAQ-v1.0-01",
+    "chunk_id": "FAQ-v1.0-01-01",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "source_path": "knowledge/policies.json#/FAQ-v1.0-01",
+    "scope": "domestic_single_employee",
+    "title": "常见问题 · 跨版本住宿如何计算",
+    "text": "入住日计一晚，退房日不计。每晚查看当天适用的差旅管理办法第十二条。仅提供住宿合计时请补充逐晚金额或说明是否按均价结算。",
+    "reference_only": true,
+    "content_hash": "b99ab828a0d9ad4ed0d4f5a5ea1be4669a719694f9f83646e0514c21d5f76971"
+  }
+}

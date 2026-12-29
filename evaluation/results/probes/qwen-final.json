@@ -1,0 +1,590 @@
+{
+  "started_at": "2026-12-27T13:48:22.944910Z",
+  "model": "qwen3-1.7b",
+  "temperature": 0,
+  "business_day": "2026-12-27",
+  "budget_seconds": 120,
+  "call_limit_seconds": 45,
+  "source": "model",
+  "turns": [
+    {
+      "run_id": "run_2d0d8ce96e29b15d96801797",
+      "actual_mode": "llm",
+      "status": "needs_info",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T13:48:24.462914Z",
+          "ended_at": "2026-12-27T13:48:28.716307Z"
+        },
+        {
+          "node": "extract",
+          "status": "ok",
+          "started_at": "2026-12-27T13:48:28.718859Z",
+          "ended_at": "2026-12-27T13:48:37.645935Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T13:48:37.647187Z",
+          "ended_at": "2026-12-27T13:49:50.470003Z"
+        },
+        {
+          "node": "extract_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T13:48:46.814012Z",
+          "ended_at": "2026-12-27T13:48:46.828688Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T13:48:56.806234Z",
+          "ended_at": "2026-12-27T13:48:56.806793Z"
+        },
+        {
+          "node": "calculate_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T13:49:13.554228Z",
+          "ended_at": "2026-12-27T13:49:13.557129Z"
+        },
+        {
+          "node": "check_compliance",
+          "status": "ok",
+          "started_at": "2026-12-27T13:49:31.279603Z",
+          "ended_at": "2026-12-27T13:49:31.279956Z"
+        },
+        {
+          "node": "check_materials",
+          "status": "ok",
+          "started_at": "2026-12-27T13:49:50.459819Z",
+          "ended_at": "2026-12-27T13:49:50.460196Z"
+        },
+        {
+          "node": "generate_report",
+          "status": "ok",
+          "started_at": "2026-12-27T13:49:50.465206Z",
+          "ended_at": "2026-12-27T13:49:50.465756Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T13:49:50.477040Z",
+          "ended_at": "2026-12-27T13:50:09.253560Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 4253,
+          "prompt_tokens": 142,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "extract",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8926,
+          "prompt_tokens": 151,
+          "completion_tokens": 48
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 9159,
+          "tool": "extract_expense",
+          "tool_call_id": "bFCAe0h2BMjhLfn2bGNP75syHobULAeo",
+          "paired": true,
+          "prompt_tokens": 339,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 9963,
+          "tool": "search_policy",
+          "tool_call_id": "s9ySqkWGsiZeJFVwg9ajz0UWDhVshSxD",
+          "paired": true,
+          "prompt_tokens": 444,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 16735,
+          "tool": "calculate_expense",
+          "tool_call_id": "wF0PQJnOgCPev2M6vOPGggvhcud7B1Tw",
+          "paired": true,
+          "prompt_tokens": 549,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 17708,
+          "tool": "check_compliance",
+          "tool_call_id": "nfq8Fm0HYcwoO7DvOg5qd0eihMATqQdN",
+          "paired": true,
+          "prompt_tokens": 663,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 19170,
+          "tool": "check_materials",
+          "tool_call_id": "5fd1dpEA8Gbc7HLM6wqVbWU3RdnPyh4d",
+          "paired": true,
+          "prompt_tokens": 723,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "expression",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 18775,
+          "prompt_tokens": 718,
+          "completion_tokens": 9
+        }
+      ],
+      "case": "review",
+      "question": "我在深圳出差 3 天，住了 2 晚，每晚 650 元，往返高铁一共 860 元。能报多少？",
+      "tools": [
+        "extract_expense",
+        "search_policy",
+        "calculate_expense",
+        "check_compliance",
+        "check_materials",
+        "generate_report"
+      ],
+      "clauses": [
+        "FLOW-v1.0-03",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "RAIL-v1.0-04"
+      ],
+      "amounts_cny": [
+        "2160.00",
+        "1000.00",
+        "300.00",
+        "860.00"
+      ]
+    },
+    {
+      "run_id": "run_effbbdbbb814c8832f9ac103",
+      "actual_mode": "llm",
+      "status": "needs_info",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:09.514844Z",
+          "ended_at": "2026-12-27T13:50:13.532470Z"
+        },
+        {
+          "node": "extract",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:13.535131Z",
+          "ended_at": "2026-12-27T13:50:22.260196Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:22.264152Z",
+          "ended_at": "2026-12-27T13:51:22.686840Z"
+        },
+        {
+          "node": "extract_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:30.508912Z",
+          "ended_at": "2026-12-27T13:50:30.513227Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:39.697600Z",
+          "ended_at": "2026-12-27T13:50:39.698493Z"
+        },
+        {
+          "node": "calculate_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T13:50:51.374201Z",
+          "ended_at": "2026-12-27T13:50:51.380635Z"
+        },
+        {
+          "node": "check_compliance",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:05.877978Z",
+          "ended_at": "2026-12-27T13:51:05.878117Z"
+        },
+        {
+          "node": "check_materials",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:22.679903Z",
+          "ended_at": "2026-12-27T13:51:22.680108Z"
+        },
+        {
+          "node": "generate_report",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:22.684372Z",
+          "ended_at": "2026-12-27T13:51:22.684629Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:22.691349Z",
+          "ended_at": "2026-12-27T13:51:42.265505Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 4017,
+          "prompt_tokens": 182,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "extract",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8724,
+          "prompt_tokens": 191,
+          "completion_tokens": 38
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8239,
+          "tool": "extract_expense",
+          "tool_call_id": "rcKlxn76NYcjZqnKQULCcMrzcUJszxIL",
+          "paired": true,
+          "prompt_tokens": 379,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 9176,
+          "tool": "search_policy",
+          "tool_call_id": "WaT2ORB9z1qWiDxOLKWQq0SWPACO7KSg",
+          "paired": true,
+          "prompt_tokens": 458,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 11667,
+          "tool": "calculate_expense",
+          "tool_call_id": "unnb5SDxlSfKKlvrEyUC8GsspvqXJvB0",
+          "paired": true,
+          "prompt_tokens": 563,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 14485,
+          "tool": "check_compliance",
+          "tool_call_id": "eEa3UIFiRpn2ltAdESbMrKoeJiqqvo85",
+          "paired": true,
+          "prompt_tokens": 672,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 16796,
+          "tool": "check_materials",
+          "tool_call_id": "t9IgxA0e5YtXQnkTf4wGyZvwr6OgMxnK",
+          "paired": true,
+          "prompt_tokens": 735,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "expression",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 19573,
+          "prompt_tokens": 710,
+          "completion_tokens": 9
+        }
+      ],
+      "case": "edit",
+      "question": "酒店改成每晚480元。",
+      "tools": [
+        "extract_expense",
+        "search_policy",
+        "calculate_expense",
+        "check_compliance",
+        "check_materials",
+        "generate_report"
+      ],
+      "clauses": [
+        "FLOW-v1.0-03",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "RAIL-v1.0-04"
+      ],
+      "amounts_cny": [
+        "1820.00",
+        "960.00",
+        "0.00",
+        "860.00"
+      ]
+    },
+    {
+      "run_id": "run_edc53125479f8da3d9e6c2fb",
+      "actual_mode": "llm",
+      "status": "completed",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:42.363225Z",
+          "ended_at": "2026-12-27T13:51:45.760038Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:45.761831Z",
+          "ended_at": "2026-12-27T13:51:54.692308Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:54.682491Z",
+          "ended_at": "2026-12-27T13:51:54.688204Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T13:51:54.694121Z",
+          "ended_at": "2026-12-27T13:52:14.192780Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 3396,
+          "prompt_tokens": 179,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8915,
+          "tool": "search_policy",
+          "tool_call_id": "QTRe27yvXziEQirB473pwnDOZBkeICJO",
+          "paired": true,
+          "prompt_tokens": 375,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "answer",
+          "version": "1.1",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 19498,
+          "prompt_tokens": 476,
+          "completion_tokens": 38
+        }
+      ],
+      "case": "policy",
+      "question": "深圳的住宿标准是多少？",
+      "tools": [
+        "search_policy"
+      ],
+      "clauses": [
+        "TRAVEL-v2.1-12"
+      ],
+      "answer": "深圳住宿上限为 500.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+      "draft_unchanged": true
+    },
+    {
+      "run_id": "run_db742fd529079788379c3894",
+      "actual_mode": "llm",
+      "status": "completed",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:14.286651Z",
+          "ended_at": "2026-12-27T13:52:15.887763Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:15.888993Z",
+          "ended_at": "2026-12-27T13:52:21.840077Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:21.834645Z",
+          "ended_at": "2026-12-27T13:52:21.836933Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:21.842904Z",
+          "ended_at": "2026-12-27T13:52:42.070650Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 1600,
+          "prompt_tokens": 181,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 5941,
+          "tool": "search_policy",
+          "tool_call_id": "rzDKuNg5hwW0U6fV0wLXFkk8cF28g6PL",
+          "paired": true,
+          "prompt_tokens": 377,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "answer",
+          "version": "1.1",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 20227,
+          "prompt_tokens": 449,
+          "completion_tokens": 57
+        }
+      ],
+      "case": "rail",
+      "question": "动车来回总价会算几次？",
+      "tools": [
+        "search_policy"
+      ],
+      "clauses": [
+        "RAIL-v1.0-04"
+      ],
+      "answer": "按本次适用条款，高铁二等座按有效票据实付额预审。其他席别交人工判断。席别未提供时须追问，往返合计只计一次。\n适用日期 2026-12-27 · RAIL v1.0 第四条",
+      "draft_unchanged": true
+    },
+    {
+      "run_id": "run_c3bcc827cd0df6c3d149f526",
+      "actual_mode": "llm",
+      "status": "no_evidence",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:42.152132Z",
+          "ended_at": "2026-12-27T13:52:44.288895Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:44.290848Z",
+          "ended_at": "2026-12-27T13:52:44.291342Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T13:52:44.292766Z",
+          "ended_at": "2026-12-27T13:52:47.131474Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 2135,
+          "prompt_tokens": 178,
+          "completion_tokens": 8
+        },
+        {
+          "prompt": "expression",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 2838,
+          "prompt_tokens": 117,
+          "completion_tokens": 8
+        }
+      ],
+      "case": "abstain",
+      "question": "东京住宿标准多少？",
+      "tools": [],
+      "clauses": [],
+      "answer": "缺少境外差旅制度，无法确认当地标准。现有模拟制度只覆盖境内指定城市。",
+      "draft_unchanged": true
+    }
+  ],
+  "tickets": 0,
+  "ended_at": "2026-12-27T13:52:47.195017Z"
+}

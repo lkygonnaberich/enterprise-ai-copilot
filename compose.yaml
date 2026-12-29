@@ -1,0 +1,25 @@
+services:
+  copilot:
+    build: .
+    ports:
+      - "127.0.0.1:${COPILOT_PORT:-8000}:8000"
+    environment:
+      LOCAL_BRIDGE_GATEWAY: "${COPILOT_NET:-172.29.240}.1"
+    volumes:
+      - demo-data:/app/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 40s
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${COPILOT_NET:-172.29.240}.0/28"
+          gateway: "${COPILOT_NET:-172.29.240}.1"
+
+volumes:
+  demo-data:

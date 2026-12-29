@@ -1,0 +1,453 @@
+{
+  "started_at": "2026-12-27T12:49:37.543363Z",
+  "model": "qwen3-1.7b",
+  "temperature": 0,
+  "business_day": "2026-12-27",
+  "budget_seconds": 120,
+  "call_limit_seconds": 45,
+  "source": "model",
+  "turns": [
+    {
+      "actual_mode": "llm",
+      "status": "needs_info",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T12:49:38.962863Z",
+          "ended_at": "2026-12-27T12:49:41.422493Z"
+        },
+        {
+          "node": "extract",
+          "status": "ok",
+          "started_at": "2026-12-27T12:49:41.424391Z",
+          "ended_at": "2026-12-27T12:49:52.091728Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T12:49:52.093158Z",
+          "ended_at": "2026-12-27T12:50:53.140418Z"
+        },
+        {
+          "node": "extract_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T12:49:57.759123Z",
+          "ended_at": "2026-12-27T12:49:57.782200Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:06.460452Z",
+          "ended_at": "2026-12-27T12:50:06.460934Z"
+        },
+        {
+          "node": "calculate_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:18.366298Z",
+          "ended_at": "2026-12-27T12:50:18.366761Z"
+        },
+        {
+          "node": "check_compliance",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:35.978046Z",
+          "ended_at": "2026-12-27T12:50:35.978449Z"
+        },
+        {
+          "node": "check_materials",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:53.128389Z",
+          "ended_at": "2026-12-27T12:50:53.129118Z"
+        },
+        {
+          "node": "generate_report",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:53.137845Z",
+          "ended_at": "2026-12-27T12:50:53.138224Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:53.147404Z",
+          "ended_at": "2026-12-27T12:50:56.734132Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 2459,
+          "prompt_tokens": 142,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "extract",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 10667,
+          "prompt_tokens": 151,
+          "completion_tokens": 48
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 5658,
+          "tool": "extract_expense",
+          "tool_call_id": "3M2Pj8d5207xK8eD03TplCgcOmQZjFYY",
+          "paired": true,
+          "prompt_tokens": 339,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8654,
+          "tool": "search_policy",
+          "tool_call_id": "OpLfEJLhK3jsScVtWyz93vwwGBG1VtdL",
+          "paired": true,
+          "prompt_tokens": 444,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 11899,
+          "tool": "calculate_expense",
+          "tool_call_id": "bqOyvcdbi0uHAxUj0kLTTg5wjjY320rm",
+          "paired": true,
+          "prompt_tokens": 549,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 17605,
+          "tool": "check_compliance",
+          "tool_call_id": "xBOWDcue4Mtmr1UBYVvFThwXjLKUlEpz",
+          "paired": true,
+          "prompt_tokens": 663,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 17141,
+          "tool": "check_materials",
+          "tool_call_id": "s1pQIm0GBysrP9AVZEZPBmLAl7035IRN",
+          "paired": true,
+          "prompt_tokens": 723,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "expression",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 3585,
+          "prompt_tokens": 718,
+          "completion_tokens": 9
+        }
+      ],
+      "case": "review",
+      "tools": [
+        "extract_expense",
+        "search_policy",
+        "calculate_expense",
+        "check_compliance",
+        "check_materials",
+        "generate_report"
+      ],
+      "clauses": [
+        "FLOW-v1.0-03",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "RAIL-v1.0-04"
+      ],
+      "amounts_cny": [
+        "2160.00",
+        "1000.00",
+        "300.00",
+        "860.00"
+      ]
+    },
+    {
+      "actual_mode": "llm",
+      "status": "needs_info",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T12:50:56.902303Z",
+          "ended_at": "2026-12-27T12:51:01.902645Z"
+        },
+        {
+          "node": "extract",
+          "status": "ok",
+          "started_at": "2026-12-27T12:51:01.905109Z",
+          "ended_at": "2026-12-27T12:51:11.125189Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T12:51:11.127622Z",
+          "ended_at": "2026-12-27T12:52:18.973425Z"
+        },
+        {
+          "node": "extract_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T12:51:21.169144Z",
+          "ended_at": "2026-12-27T12:51:21.173104Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T12:51:34.086972Z",
+          "ended_at": "2026-12-27T12:51:34.087592Z"
+        },
+        {
+          "node": "calculate_expense",
+          "status": "ok",
+          "started_at": "2026-12-27T12:51:48.114271Z",
+          "ended_at": "2026-12-27T12:51:48.116204Z"
+        },
+        {
+          "node": "check_compliance",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:02.290202Z",
+          "ended_at": "2026-12-27T12:52:02.290536Z"
+        },
+        {
+          "node": "check_materials",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:18.961742Z",
+          "ended_at": "2026-12-27T12:52:18.962130Z"
+        },
+        {
+          "node": "generate_report",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:18.969526Z",
+          "ended_at": "2026-12-27T12:52:18.970132Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:18.988517Z",
+          "ended_at": "2026-12-27T12:52:21.602683Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 4999,
+          "prompt_tokens": 182,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "extract",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 9219,
+          "prompt_tokens": 191,
+          "completion_tokens": 38
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 10036,
+          "tool": "extract_expense",
+          "tool_call_id": "ikpcvnPp7mi05dAh156ij1XIbNTjg54Y",
+          "paired": true,
+          "prompt_tokens": 379,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 12902,
+          "tool": "search_policy",
+          "tool_call_id": "NB6msJDackSg5frFcBXdirC8hDRVF4Qr",
+          "paired": true,
+          "prompt_tokens": 458,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 14011,
+          "tool": "calculate_expense",
+          "tool_call_id": "B3HCAtRTJXwesiWKQnzwrIA5qx6fC4kt",
+          "paired": true,
+          "prompt_tokens": 563,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 14168,
+          "tool": "check_compliance",
+          "tool_call_id": "62Wekt6PrttZwat3TxS9X4AmQQBZJZCw",
+          "paired": true,
+          "prompt_tokens": 672,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 16666,
+          "tool": "check_materials",
+          "tool_call_id": "HWFHa7hoKCQebtjfc7P8EHjPtzhMauLL",
+          "paired": true,
+          "prompt_tokens": 735,
+          "completion_tokens": 28
+        },
+        {
+          "prompt": "expression",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 2613,
+          "prompt_tokens": 710,
+          "completion_tokens": 9
+        }
+      ],
+      "case": "edit",
+      "tools": [
+        "extract_expense",
+        "search_policy",
+        "calculate_expense",
+        "check_compliance",
+        "check_materials",
+        "generate_report"
+      ],
+      "clauses": [
+        "FLOW-v1.0-03",
+        "CLAIM-v1.0-08",
+        "TRAVEL-v2.1-12",
+        "RAIL-v1.0-04"
+      ],
+      "amounts_cny": [
+        "1820.00",
+        "960.00",
+        "0.00",
+        "860.00"
+      ]
+    },
+    {
+      "actual_mode": "llm",
+      "status": "completed",
+      "nodes": [
+        {
+          "node": "route",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:21.720935Z",
+          "ended_at": "2026-12-27T12:52:25.633804Z"
+        },
+        {
+          "node": "business",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:25.635476Z",
+          "ended_at": "2026-12-27T12:52:36.332089Z"
+        },
+        {
+          "node": "search_policy",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:36.325957Z",
+          "ended_at": "2026-12-27T12:52:36.329174Z"
+        },
+        {
+          "node": "express",
+          "status": "ok",
+          "started_at": "2026-12-27T12:52:36.333688Z",
+          "ended_at": "2026-12-27T12:52:44.518509Z"
+        }
+      ],
+      "model_calls": [
+        {
+          "prompt": "intent",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 3912,
+          "prompt_tokens": 179,
+          "completion_tokens": 7
+        },
+        {
+          "prompt": "tool",
+          "version": "1.0",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 10676,
+          "tool": "search_policy",
+          "tool_call_id": "XNj4AglPzR6J6Uvdq80zGRMlL4i7RKAm",
+          "paired": true,
+          "prompt_tokens": 375,
+          "completion_tokens": 27
+        },
+        {
+          "prompt": "answer",
+          "version": "1.1",
+          "model": "qwen3-1.7b",
+          "source": "model",
+          "status": "ok",
+          "duration_ms": 8184,
+          "prompt_tokens": 476,
+          "completion_tokens": 38
+        }
+      ],
+      "case": "policy",
+      "tools": [
+        "search_policy"
+      ],
+      "clauses": [
+        "TRAVEL-v2.1-12"
+      ]
+    }
+  ],
+  "tickets": 0,
+  "ended_at": "2026-12-27T12:52:44.564873Z"
+}

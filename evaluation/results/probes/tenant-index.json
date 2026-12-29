@@ -1,0 +1,44 @@
+{
+  "source": "local_onnx",
+  "started_at": "2026-12-27T14:40:04.623597Z",
+  "modes": [
+    "bm25",
+    "vector",
+    "hybrid",
+    "rerank"
+  ],
+  "checks": 48,
+  "cycles": [
+    {
+      "demo": {
+        "encoded_at_start": 6,
+        "at_start": 6,
+        "vectors": 7
+      },
+      "branch": {
+        "encoded_at_start": 6,
+        "at_start": 6,
+        "vectors": 7
+      }
+    },
+    {
+      "demo": {
+        "encoded_at_start": 0,
+        "at_start": 7,
+        "vectors": 7
+      },
+      "branch": {
+        "encoded_at_start": 0,
+        "at_start": 7,
+        "vectors": 7
+      }
+    }
+  ],
+  "dimension": 512,
+  "embedding": "bge-small-zh-v1.5-15b717c382bc",
+  "reranker": "bge-reranker-base-dd98f3e67837",
+  "ended_at": "2026-12-27T14:40:52.552291Z",
+  "other_tenant_hits": 0,
+  "retired_hits": 0,
+  "reindexes_per_company": 2
+}

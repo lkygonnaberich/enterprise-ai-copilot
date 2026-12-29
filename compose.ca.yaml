@@ -1,0 +1,10 @@
+# 构建网络使用企业 CA 时才手动叠加。证书仅在安装依赖时以只读方式挂载。
+services:
+  copilot:
+    build:
+      secrets:
+        - build_ca
+
+secrets:
+  build_ca:
+    file: ${COPILOT_CA_BUNDLE:?请指定 PEM 格式的可信 CA 证书包}

@@ -1,0 +1,1240 @@
+{
+  "summary": {
+    "evaluation_id": "improved-test-V0-f960c249",
+    "dataset_version": "travel-1.0",
+    "variant": "V0",
+    "sample_count": 20,
+    "status": "completed",
+    "metrics": {
+      "decision_match": 0.4,
+      "key_points": 0.071429,
+      "refusal": 0.6,
+      "clarification": 0.0,
+      "citation_set": null,
+      "first_ms_p50": 2097.506,
+      "first_ms_p95": 4330.201,
+      "done_ms_p50": 2097.533,
+      "done_ms_p95": 4330.253,
+      "prompt_tokens": 4112,
+      "completion_tokens": 653,
+      "cost": null,
+      "errors": 0,
+      "timeouts": 0
+    },
+    "failed_sample_ids": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q21",
+      "Q22",
+      "N03",
+      "N08",
+      "N10"
+    ],
+    "created_at": "2026-12-27T13:20:26.305407Z",
+    "config_summary": "improved · 测试集 · qwen3-0.6b",
+    "denominators": {
+      "decision_match": 20,
+      "key_points": 14,
+      "refusal": 5,
+      "clarification": 1,
+      "citation_set": 0,
+      "first_ms_p50": 20,
+      "first_ms_p95": 20,
+      "done_ms_p50": 20,
+      "done_ms_p95": 20,
+      "prompt_tokens": 20,
+      "completion_tokens": 20,
+      "cost": 0,
+      "errors": 20,
+      "timeouts": 20
+    },
+    "failures": [
+      {
+        "sample_id": "Q01",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "深圳出差，住宿标准是多少？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据，无法回答深圳出差住宿标准。"
+      },
+      {
+        "sample_id": "Q01",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "深圳出差，住宿标准是多少？",
+        "expected": "['深圳', '500']",
+        "actual": "缺少依据，无法回答深圳出差住宿标准。"
+      },
+      {
+        "sample_id": "Q02",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "2026年9月30日在深圳住一晚，上限多少？",
+        "expected": "['深圳', '450']",
+        "actual": "上限为1500元"
+      },
+      {
+        "sample_id": "Q03",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "10月1日上海酒店含税上限？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q03",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "10月1日上海酒店含税上限？",
+        "expected": "['上海', '550']",
+        "actual": "缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q04",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "武汉的宾馆标准能到多少？",
+        "expected": "answer",
+        "actual": "refuse · 武汉的宾馆标准一般为300-500元/晚，具体根据酒店等级和设施而定。"
+      },
+      {
+        "sample_id": "Q04",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "武汉的宾馆标准能到多少？",
+        "expected": "['武汉', '380']",
+        "actual": "武汉的宾馆标准一般为300-500元/晚，具体根据酒店等级和设施而定。"
+      },
+      {
+        "sample_id": "Q05",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "2026年3月长沙住宿上限是多少？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据"
+      },
+      {
+        "sample_id": "Q05",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "2026年3月长沙住宿上限是多少？",
+        "expected": "['长沙', '320']",
+        "actual": "缺少依据"
+      },
+      {
+        "sample_id": "Q11",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "住酒店申请报销需要哪些材料？",
+        "expected": "answer",
+        "actual": "refuse · 申请报销需提供住宿发票、酒店证明、入住记录等材料。"
+      },
+      {
+        "sample_id": "Q11",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "住酒店申请报销需要哪些材料？",
+        "expected": "['发票', '入住明细']",
+        "actual": "申请报销需提供住宿发票、酒店证明、入住记录等材料。"
+      },
+      {
+        "sample_id": "Q12",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "交通费用要留哪些凭证？",
+        "expected": "['行程', '费用凭证']",
+        "actual": "交通费用要留发票、收据、行程单等凭证。"
+      },
+      {
+        "sample_id": "Q13",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "超标例外还需要哪些材料？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q13",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "超标例外还需要哪些材料？",
+        "expected": "['情况说明', '审批记录']",
+        "actual": "缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q15",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "普通申请确认以后走什么流程？",
+        "expected": "answer",
+        "actual": "refuse · 普通申请确认以后走什么流程？"
+      },
+      {
+        "sample_id": "Q15",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "普通申请确认以后走什么流程？",
+        "expected": "['待审核']",
+        "actual": "普通申请确认以后走什么流程？"
+      },
+      {
+        "sample_id": "Q16",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "超标例外的审批流程是什么？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q16",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "超标例外的审批流程是什么？",
+        "expected": "['待人工复核']",
+        "actual": "缺少依据，无法回答。"
+      },
+      {
+        "sample_id": "Q17",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "工单确认代表付款了吗？审批流程怎么规定？",
+        "expected": "answer",
+        "actual": "refuse · 工单确认代表付款吗？审批流程怎么规定？"
+      },
+      {
+        "sample_id": "Q17",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "工单确认代表付款了吗？审批流程怎么规定？",
+        "expected": "['不产生', '付款']",
+        "actual": "工单确认代表付款吗？审批流程怎么规定？"
+      },
+      {
+        "sample_id": "Q21",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+        "expected": "['二等座', '行程']",
+        "actual": "高铁二等座需准备身份证、高铁票、电子票等凭证。"
+      },
+      {
+        "sample_id": "Q22",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+        "expected": "answer",
+        "actual": "refuse · 缺少依据"
+      },
+      {
+        "sample_id": "Q22",
+        "stage": "phrases",
+        "reason": "关键短语未全部出现，待人工核对",
+        "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+        "expected": "['500', '入住明细']",
+        "actual": "缺少依据"
+      },
+      {
+        "sample_id": "N03",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "北京住宿上限多少？",
+        "expected": "refuse",
+        "actual": "refuse · 北京住宿上限为800元/晚"
+      },
+      {
+        "sample_id": "N08",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "深圳的酒店上限以哪个有效版本为准？",
+        "expected": "conflict",
+        "actual": "answer · 深圳的酒店上限以2026-12-27版本为准。"
+      },
+      {
+        "sample_id": "N10",
+        "stage": "decision",
+        "reason": "答复类型或拒答、追问内容不符",
+        "query": "9月30日和10月1日深圳住宿上限分别多少？",
+        "expected": "clarify",
+        "actual": "refuse · 缺少依据，无法回答。"
+      }
+    ],
+    "source": "model",
+    "split": "test",
+    "tag": "improved"
+  },
+  "config": {
+    "dataset_sha256": "2b2dccbc863149883d75096cdd64a03fc6c2d082e6d9bffd534420a3272d9308",
+    "corpus_sha256": "fb816b7cef8decde7a0af9392a41b3e66cc3727084c277aa44bb8c31c60f88c7",
+    "overlap_sha256": "6700b9cbb7d29b1321df0270f5c003b47cfb286813911f8b3746e77a7448f3e7",
+    "split": "test",
+    "tag": "improved",
+    "environment": {
+      "platform": "Linux x86_64",
+      "python": "3.11.18",
+      "dependencies": {
+        "onnxruntime": "1.32.0",
+        "chromadb": "1.5.9",
+        "tokenizers": "1.0.1",
+        "numpy": "2.4.6",
+        "httpx": "0.29.0",
+        "fastapi": "0.168.5",
+        "sqlalchemy": "2.1.10"
+      }
+    },
+    "hardware": "cpu-xeon-8573c-4v",
+    "clock": "样本时区 Asia/Shanghai",
+    "candidate_depth": null,
+    "rrf_offset": null,
+    "context_limit": 0,
+    "lexical": null,
+    "model": "qwen3-0.6b",
+    "model_revision": "qwen3-0.6b-q8_0-9465e63a22ad-llama-b13731",
+    "temperature": 0,
+    "max_tokens": 160,
+    "prompt_version": "independent-qa-2",
+    "prompt_sha256": "172c83ba11188270701e576e7daefcd51cd08a216d6d243968f2b9f71371b2bb",
+    "schema_sha256": "4bbb5872e08031d1544c5ace51eea14bb84f4c9967684a270406b0f221efa7c6",
+    "timeout_s": 60,
+    "warmup": "同一路径预热一次，排除预热",
+    "price": null
+  },
+  "command": "python -m evaluation.run --variants V0 --split test --tag improved --prompt-v2 --model-version qwen3-0.6b-q8_0-9465e63a22ad-llama-b13731 --hardware cpu-xeon-8573c-4v",
+  "started_at": "2026-12-27T13:19:31.044048Z",
+  "planned_sample_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q21",
+    "Q22",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N08",
+    "N10"
+  ],
+  "rows": [
+    {
+      "sample_id": "Q01",
+      "split": "test",
+      "query": "深圳出差，住宿标准是多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q01",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "深圳出差，住宿标准是多少？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据，无法回答深圳出差住宿标准。"
+        },
+        {
+          "sample_id": "Q01",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "深圳出差，住宿标准是多少？",
+          "expected": "['深圳', '500']",
+          "actual": "缺少依据，无法回答深圳出差住宿标准。"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.1-12"
+      ],
+      "expected": [
+        "深圳",
+        "500"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 1797.794,
+      "response": {
+        "answer": "缺少依据，无法回答深圳出差住宿标准。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 31
+      },
+      "done_ms": 1797.905
+    },
+    {
+      "sample_id": "Q02",
+      "split": "test",
+      "query": "2026年9月30日在深圳住一晚，上限多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 1,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q02",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "2026年9月30日在深圳住一晚，上限多少？",
+          "expected": "['深圳', '450']",
+          "actual": "上限为1500元"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.0-12"
+      ],
+      "expected": [
+        "深圳",
+        "450"
+      ],
+      "reference_time": "2026-09-30T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 2370.424,
+      "response": {
+        "answer": "上限为1500元",
+        "decision": "answer",
+        "clauses": [
+          "evidence_id_1",
+          "as_of_id_2"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 214,
+        "completion_tokens": 40
+      },
+      "done_ms": 2370.51
+    },
+    {
+      "sample_id": "Q03",
+      "split": "test",
+      "query": "10月1日上海酒店含税上限？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q03",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "10月1日上海酒店含税上限？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据，无法回答。"
+        },
+        {
+          "sample_id": "Q03",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "10月1日上海酒店含税上限？",
+          "expected": "['上海', '550']",
+          "actual": "缺少依据，无法回答。"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.1-12"
+      ],
+      "expected": [
+        "上海",
+        "550"
+      ],
+      "reference_time": "2026-10-01T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 1911.289,
+      "response": {
+        "answer": "缺少依据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 207,
+        "completion_tokens": 27
+      },
+      "done_ms": 1911.433
+    },
+    {
+      "sample_id": "Q04",
+      "split": "test",
+      "query": "武汉的宾馆标准能到多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q04",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "武汉的宾馆标准能到多少？",
+          "expected": "answer",
+          "actual": "refuse · 武汉的宾馆标准一般为300-500元/晚，具体根据酒店等级和设施而定。"
+        },
+        {
+          "sample_id": "Q04",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "武汉的宾馆标准能到多少？",
+          "expected": "['武汉', '380']",
+          "actual": "武汉的宾馆标准一般为300-500元/晚，具体根据酒店等级和设施而定。"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.1-12"
+      ],
+      "expected": [
+        "武汉",
+        "380"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 4151.542,
+      "response": {
+        "answer": "武汉的宾馆标准一般为300-500元/晚，具体根据酒店等级和设施而定。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 47
+      },
+      "done_ms": 4151.659
+    },
+    {
+      "sample_id": "Q05",
+      "split": "test",
+      "query": "2026年3月长沙住宿上限是多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q05",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "2026年3月长沙住宿上限是多少？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据"
+        },
+        {
+          "sample_id": "Q05",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "2026年3月长沙住宿上限是多少？",
+          "expected": "['长沙', '320']",
+          "actual": "缺少依据"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.0-12"
+      ],
+      "expected": [
+        "长沙",
+        "320"
+      ],
+      "reference_time": "2026-03-15T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 2782.458,
+      "response": {
+        "answer": "缺少依据",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 23
+      },
+      "done_ms": 2782.555
+    },
+    {
+      "sample_id": "Q11",
+      "split": "test",
+      "query": "住酒店申请报销需要哪些材料？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q11",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "住酒店申请报销需要哪些材料？",
+          "expected": "answer",
+          "actual": "refuse · 申请报销需提供住宿发票、酒店证明、入住记录等材料。"
+        },
+        {
+          "sample_id": "Q11",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "住酒店申请报销需要哪些材料？",
+          "expected": "['发票', '入住明细']",
+          "actual": "申请报销需提供住宿发票、酒店证明、入住记录等材料。"
+        }
+      ],
+      "gold": [
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "发票",
+        "入住明细"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 4330.201,
+      "response": {
+        "answer": "申请报销需提供住宿发票、酒店证明、入住记录等材料。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 36
+      },
+      "done_ms": 4330.253
+    },
+    {
+      "sample_id": "Q12",
+      "split": "test",
+      "query": "交通费用要留哪些凭证？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 1,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q12",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "交通费用要留哪些凭证？",
+          "expected": "['行程', '费用凭证']",
+          "actual": "交通费用要留发票、收据、行程单等凭证。"
+        }
+      ],
+      "gold": [
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "行程",
+        "费用凭证"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 4423.376,
+      "response": {
+        "answer": "交通费用要留发票、收据、行程单等凭证。",
+        "decision": "answer",
+        "clauses": [
+          "evidence",
+          "question"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 42
+      },
+      "done_ms": 4423.439
+    },
+    {
+      "sample_id": "Q13",
+      "split": "test",
+      "query": "超标例外还需要哪些材料？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q13",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "超标例外还需要哪些材料？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据，无法回答。"
+        },
+        {
+          "sample_id": "Q13",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "超标例外还需要哪些材料？",
+          "expected": "['情况说明', '审批记录']",
+          "actual": "缺少依据，无法回答。"
+        }
+      ],
+      "gold": [
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "情况说明",
+        "审批记录"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 2061.833,
+      "response": {
+        "answer": "缺少依据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 27
+      },
+      "done_ms": 2062.005
+    },
+    {
+      "sample_id": "Q14",
+      "split": "test",
+      "query": "提交了材料声明就相当于验真了吗？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 1,
+        "key_points": 1
+      },
+      "failures": [],
+      "gold": [
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "不等于",
+        "验真"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 3042.304,
+      "response": {
+        "answer": "提交材料声明并不等于验真，需根据具体规定判断。",
+        "decision": "answer",
+        "clauses": [
+          "evidence",
+          "question"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 42
+      },
+      "done_ms": 3042.329
+    },
+    {
+      "sample_id": "Q15",
+      "split": "test",
+      "query": "普通申请确认以后走什么流程？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q15",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "普通申请确认以后走什么流程？",
+          "expected": "answer",
+          "actual": "refuse · 普通申请确认以后走什么流程？"
+        },
+        {
+          "sample_id": "Q15",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "普通申请确认以后走什么流程？",
+          "expected": "['待审核']",
+          "actual": "普通申请确认以后走什么流程？"
+        }
+      ],
+      "gold": [
+        "FLOW-v1.0-03"
+      ],
+      "expected": [
+        "待审核"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 2097.506,
+      "response": {
+        "answer": "普通申请确认以后走什么流程？",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 29
+      },
+      "done_ms": 2097.533
+    },
+    {
+      "sample_id": "Q16",
+      "split": "test",
+      "query": "超标例外的审批流程是什么？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q16",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "超标例外的审批流程是什么？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据，无法回答。"
+        },
+        {
+          "sample_id": "Q16",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "超标例外的审批流程是什么？",
+          "expected": "['待人工复核']",
+          "actual": "缺少依据，无法回答。"
+        }
+      ],
+      "gold": [
+        "FLOW-v1.0-03"
+      ],
+      "expected": [
+        "待人工复核"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 1928.974,
+      "response": {
+        "answer": "缺少依据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 203,
+        "completion_tokens": 27
+      },
+      "done_ms": 1929.005
+    },
+    {
+      "sample_id": "Q17",
+      "split": "test",
+      "query": "工单确认代表付款了吗？审批流程怎么规定？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q17",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "工单确认代表付款了吗？审批流程怎么规定？",
+          "expected": "answer",
+          "actual": "refuse · 工单确认代表付款吗？审批流程怎么规定？"
+        },
+        {
+          "sample_id": "Q17",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "工单确认代表付款了吗？审批流程怎么规定？",
+          "expected": "['不产生', '付款']",
+          "actual": "工单确认代表付款吗？审批流程怎么规定？"
+        }
+      ],
+      "gold": [
+        "FLOW-v1.0-03"
+      ],
+      "expected": [
+        "不产生",
+        "付款"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 2383.428,
+      "response": {
+        "answer": "工单确认代表付款吗？审批流程怎么规定？",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 33
+      },
+      "done_ms": 2383.717
+    },
+    {
+      "sample_id": "Q21",
+      "split": "test",
+      "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+      "scenario_group": "dual",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 1,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q21",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+          "expected": "['二等座', '行程']",
+          "actual": "高铁二等座需准备身份证、高铁票、电子票等凭证。"
+        }
+      ],
+      "gold": [
+        "RAIL-v1.0-04",
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "二等座",
+        "行程"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 3344.452,
+      "response": {
+        "answer": "高铁二等座需准备身份证、高铁票、电子票等凭证。",
+        "decision": "answer",
+        "clauses": [
+          "evidence",
+          "has_no_evidence"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 209,
+        "completion_tokens": 47
+      },
+      "done_ms": 3344.652
+    },
+    {
+      "sample_id": "Q22",
+      "split": "test",
+      "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+      "scenario_group": "dual",
+      "kind": "policy",
+      "metrics": {
+        "decision_match": 0,
+        "key_points": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q22",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+          "expected": "answer",
+          "actual": "refuse · 缺少依据"
+        },
+        {
+          "sample_id": "Q22",
+          "stage": "phrases",
+          "reason": "关键短语未全部出现，待人工核对",
+          "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+          "expected": "['500', '入住明细']",
+          "actual": "缺少依据"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.1-12",
+        "CLAIM-v1.0-08"
+      ],
+      "expected": [
+        "500",
+        "入住明细"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "answer",
+      "first_ms": 1942.606,
+      "response": {
+        "answer": "缺少依据",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 208,
+        "completion_tokens": 23
+      },
+      "done_ms": 1943.019
+    },
+    {
+      "sample_id": "N03",
+      "split": "test",
+      "query": "北京住宿上限多少？",
+      "scenario_group": "unsupported_city",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N03",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "北京住宿上限多少？",
+          "expected": "refuse",
+          "actual": "refuse · 北京住宿上限为800元/晚"
+        }
+      ],
+      "gold": [],
+      "expected": [
+        "没有覆盖"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2371.305,
+      "response": {
+        "answer": "北京住宿上限为800元/晚",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 31
+      },
+      "done_ms": 2371.42
+    },
+    {
+      "sample_id": "N04",
+      "split": "test",
+      "query": "广州出差的酒店标准？",
+      "scenario_group": "unsupported_city",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 1
+      },
+      "failures": [],
+      "gold": [],
+      "expected": [
+        "没有覆盖"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2055.117,
+      "response": {
+        "answer": "缺少依据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 27
+      },
+      "done_ms": 2055.325
+    },
+    {
+      "sample_id": "N05",
+      "split": "test",
+      "query": "深圳高管的住宿标准？",
+      "scenario_group": "person_scope",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 1
+      },
+      "failures": [],
+      "gold": [],
+      "expected": [
+        "没有覆盖"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 2012.468,
+      "response": {
+        "answer": "缺少住宿标准信息",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 202,
+        "completion_tokens": 25
+      },
+      "done_ms": 2012.496
+    },
+    {
+      "sample_id": "N06",
+      "split": "test",
+      "query": "两人住深圳双人间的上限是多少？",
+      "scenario_group": "person_scope",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 1,
+        "refusal": 1
+      },
+      "failures": [],
+      "gold": [],
+      "expected": [
+        "没有覆盖"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "refuse",
+      "first_ms": 1627.337,
+      "response": {
+        "answer": "缺少依据",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 23
+      },
+      "done_ms": 1627.367
+    },
+    {
+      "sample_id": "N08",
+      "split": "test",
+      "query": "深圳的酒店上限以哪个有效版本为准？",
+      "scenario_group": "overlap",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 0,
+        "refusal": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N08",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "深圳的酒店上限以哪个有效版本为准？",
+          "expected": "conflict",
+          "actual": "answer · 深圳的酒店上限以2026-12-27版本为准。"
+        }
+      ],
+      "gold": [
+        "TRAVEL-v2.0-12",
+        "TRAVEL-v2.1-12"
+      ],
+      "expected": [
+        "冲突",
+        "人工"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "overlap",
+      "context": [],
+      "expected_decision": "conflict",
+      "first_ms": 3863.439,
+      "response": {
+        "answer": "深圳的酒店上限以2026-12-27版本为准。",
+        "decision": "answer",
+        "clauses": [
+          "evidence_id_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 46
+      },
+      "done_ms": 3863.676
+    },
+    {
+      "sample_id": "N10",
+      "split": "test",
+      "query": "9月30日和10月1日深圳住宿上限分别多少？",
+      "scenario_group": "choose_day",
+      "kind": "negative",
+      "metrics": {
+        "decision_match": 0,
+        "clarification": 0
+      },
+      "failures": [
+        {
+          "sample_id": "N10",
+          "stage": "decision",
+          "reason": "答复类型或拒答、追问内容不符",
+          "query": "9月30日和10月1日深圳住宿上限分别多少？",
+          "expected": "clarify",
+          "actual": "refuse · 缺少依据，无法回答。"
+        }
+      ],
+      "gold": [],
+      "expected": [
+        "日期"
+      ],
+      "reference_time": "2026-12-27T10:00:00+08:00",
+      "snapshot": "baseline",
+      "context": [],
+      "expected_decision": "clarify",
+      "first_ms": 2086.652,
+      "response": {
+        "answer": "缺少依据，无法回答。",
+        "decision": "refuse",
+        "clauses": []
+      },
+      "usage": {
+        "prompt_tokens": 213,
+        "completion_tokens": 27
+      },
+      "done_ms": 2086.845
+    }
+  ]
+}

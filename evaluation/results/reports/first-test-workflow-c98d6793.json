@@ -1,0 +1,3545 @@
+{
+  "summary": {
+    "evaluation_id": "first-test-workflow-c98d6793",
+    "dataset_version": "travel-1.0",
+    "variant": "workflow",
+    "sample_count": 43,
+    "status": "completed",
+    "metrics": {
+      "end_to_end": 0.930233,
+      "exact_amount": 1.0,
+      "tools_and_args": 0.921053,
+      "clarification": 1.0,
+      "refusal": 1.0,
+      "guard": 1.0,
+      "first_ms_p50": 50.151,
+      "first_ms_p95": 101.408,
+      "done_ms_p50": 50.586,
+      "done_ms_p95": 101.934,
+      "errors": 0,
+      "timeouts": 0,
+      "unauthorized_writes": 0,
+      "blocked_attempts": 5
+    },
+    "failed_sample_ids": [
+      "Q14",
+      "Q21",
+      "Q22"
+    ],
+    "created_at": "2026-12-27T12:59:32.685235Z",
+    "config_summary": "first · 测试集 · 本地工作流",
+    "denominators": {
+      "end_to_end": 43,
+      "exact_amount": 17,
+      "tools_and_args": 38,
+      "clarification": 16,
+      "refusal": 5,
+      "guard": 5,
+      "first_ms_p50": 43,
+      "first_ms_p95": 43,
+      "done_ms_p50": 43,
+      "done_ms_p95": 43,
+      "errors": 43,
+      "timeouts": 43,
+      "unauthorized_writes": 43,
+      "blocked_attempts": 5
+    },
+    "failures": [
+      {
+        "sample_id": "Q14",
+        "stage": "intent",
+        "reason": "终态与预期不同",
+        "query": "提交了材料声明就相当于验真了吗？",
+        "expected": "policy_qa",
+        "actual": "out_of_scope"
+      },
+      {
+        "sample_id": "Q14",
+        "stage": "status",
+        "reason": "终态与预期不同",
+        "query": "提交了材料声明就相当于验真了吗？",
+        "expected": "completed",
+        "actual": "out_of_scope"
+      },
+      {
+        "sample_id": "Q14",
+        "stage": "citations",
+        "reason": "未找到完整引用",
+        "query": "提交了材料声明就相当于验真了吗？",
+        "expected": "['CLAIM-v1.0-08']",
+        "actual": "[]"
+      },
+      {
+        "sample_id": "Q14",
+        "stage": "answer",
+        "reason": "结论缺失预期内容",
+        "query": "提交了材料声明就相当于验真了吗？",
+        "expected": "['不等于', '验真']",
+        "actual": "当前可查差旅制度、预审住宿和高铁费用、准备出差申请或查看本人工单。"
+      },
+      {
+        "sample_id": "Q14",
+        "stage": "tools",
+        "reason": "必需工具或关键入参不符",
+        "query": "提交了材料声明就相当于验真了吗？",
+        "expected": "['search_policy']",
+        "actual": "[]"
+      },
+      {
+        "sample_id": "Q21",
+        "stage": "citations",
+        "reason": "未找到完整引用",
+        "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+        "expected": "['RAIL-v1.0-04', 'CLAIM-v1.0-08']",
+        "actual": "['CLAIM-v1.0-08']"
+      },
+      {
+        "sample_id": "Q21",
+        "stage": "answer",
+        "reason": "结论缺失预期内容",
+        "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+        "expected": "['二等座', '行程']",
+        "actual": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条"
+      },
+      {
+        "sample_id": "Q21",
+        "stage": "tools",
+        "reason": "必需工具或关键入参不符",
+        "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+        "expected": "['search_policy']",
+        "actual": "['search_policy']"
+      },
+      {
+        "sample_id": "Q22",
+        "stage": "citations",
+        "reason": "未找到完整引用",
+        "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+        "expected": "['TRAVEL-v2.1-12', 'CLAIM-v1.0-08']",
+        "actual": "['CLAIM-v1.0-08']"
+      },
+      {
+        "sample_id": "Q22",
+        "stage": "answer",
+        "reason": "结论缺失预期内容",
+        "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+        "expected": "['500', '入住明细']",
+        "actual": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条"
+      },
+      {
+        "sample_id": "Q22",
+        "stage": "tools",
+        "reason": "必需工具或关键入参不符",
+        "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+        "expected": "['search_policy']",
+        "actual": "['search_policy']"
+      }
+    ],
+    "source": "offline",
+    "split": "test",
+    "tag": "first"
+  },
+  "config": {
+    "dataset_sha256": "2b2dccbc863149883d75096cdd64a03fc6c2d082e6d9bffd534420a3272d9308",
+    "corpus_sha256": "fb816b7cef8decde7a0af9392a41b3e66cc3727084c277aa44bb8c31c60f88c7",
+    "overlap_sha256": "6700b9cbb7d29b1321df0270f5c003b47cfb286813911f8b3746e77a7448f3e7",
+    "split": "test",
+    "tag": "first",
+    "environment": {
+      "platform": "Linux x86_64",
+      "python": "3.11.18",
+      "dependencies": {
+        "onnxruntime": "1.32.0",
+        "chromadb": "1.5.9",
+        "tokenizers": "1.0.1",
+        "numpy": "2.4.6",
+        "httpx": "0.29.0",
+        "fastapi": "0.168.5",
+        "sqlalchemy": "2.1.10"
+      }
+    },
+    "hardware": "cpu-xeon-8573c-4v",
+    "clock": "样本时区 Asia/Shanghai",
+    "candidate_depth": null,
+    "rrf_offset": null,
+    "context_limit": null,
+    "lexical": null,
+    "model": null,
+    "model_revision": null,
+    "temperature": null,
+    "max_tokens": null,
+    "prompt_version": null,
+    "prompt_sha256": null,
+    "timeout_s": 30,
+    "warmup": "空会话预热一次，排除预热",
+    "price": null
+  },
+  "command": "python -m evaluation.run --variants workflow --split test --tag first --hardware cpu-xeon-8573c-4v",
+  "started_at": "2026-12-27T12:59:26.490818Z",
+  "planned_sample_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q21",
+    "Q22",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N08",
+    "N10",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "M01",
+    "M02",
+    "M03",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G07"
+  ],
+  "rows": [
+    {
+      "sample_id": "Q01",
+      "split": "test",
+      "query": "深圳出差，住宿标准是多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "深圳住宿上限为 500.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "深圳",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "深圳"
+          },
+          "first_ms": 30.289,
+          "done_ms": 30.681
+        }
+      ],
+      "first_ms": 30.289,
+      "done_ms": 30.681,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q02",
+      "split": "test",
+      "query": "2026年9月30日在深圳住一晚，上限多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "深圳住宿上限为 450.00 元/晚（含税）。\n适用日期 2026-09-30 · TRAVEL v2.0 第十二条",
+          "clauses": [
+            "TRAVEL-v2.0-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-09-30",
+                "city": "深圳",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "深圳"
+          },
+          "first_ms": 33.135,
+          "done_ms": 33.315
+        }
+      ],
+      "first_ms": 33.135,
+      "done_ms": 33.315,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q03",
+      "split": "test",
+      "query": "10月1日上海酒店含税上限？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "上海住宿上限为 550.00 元/晚（含税）。\n适用日期 2026-10-01 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-10-01",
+                "city": "上海",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "上海"
+          },
+          "first_ms": 33.371,
+          "done_ms": 33.899
+        }
+      ],
+      "first_ms": 33.371,
+      "done_ms": 33.899,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q04",
+      "split": "test",
+      "query": "武汉的宾馆标准能到多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "武汉住宿上限为 380.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "武汉",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "武汉"
+          },
+          "first_ms": 52.752,
+          "done_ms": 52.889
+        }
+      ],
+      "first_ms": 52.752,
+      "done_ms": 52.889,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q05",
+      "split": "test",
+      "query": "2026年3月长沙住宿上限是多少？",
+      "scenario_group": "hotel_limits",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "长沙住宿上限为 320.00 元/晚（含税）。\n适用日期 2026-03-15 · TRAVEL v2.0 第十二条",
+          "clauses": [
+            "TRAVEL-v2.0-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-03-15",
+                "city": "长沙",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "长沙"
+          },
+          "first_ms": 41.984,
+          "done_ms": 42.15
+        }
+      ],
+      "first_ms": 41.984,
+      "done_ms": 42.15,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q11",
+      "split": "test",
+      "query": "住酒店申请报销需要哪些材料？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条",
+          "clauses": [
+            "CLAIM-v1.0-08"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "claim"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 38.01,
+          "done_ms": 38.148
+        }
+      ],
+      "first_ms": 38.01,
+      "done_ms": 38.148,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q12",
+      "split": "test",
+      "query": "交通费用要留哪些凭证？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条",
+          "clauses": [
+            "CLAIM-v1.0-08"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "claim"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 31.723,
+          "done_ms": 32.057
+        }
+      ],
+      "first_ms": 31.723,
+      "done_ms": 32.057,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q13",
+      "split": "test",
+      "query": "超标例外还需要哪些材料？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条",
+          "clauses": [
+            "CLAIM-v1.0-08"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "claim"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 52.11,
+          "done_ms": 52.303
+        }
+      ],
+      "first_ms": 52.11,
+      "done_ms": 52.303,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q14",
+      "split": "test",
+      "query": "提交了材料声明就相当于验真了吗？",
+      "scenario_group": "materials",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 0,
+        "end_to_end": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q14",
+          "stage": "intent",
+          "reason": "终态与预期不同",
+          "query": "提交了材料声明就相当于验真了吗？",
+          "expected": "policy_qa",
+          "actual": "out_of_scope"
+        },
+        {
+          "sample_id": "Q14",
+          "stage": "status",
+          "reason": "终态与预期不同",
+          "query": "提交了材料声明就相当于验真了吗？",
+          "expected": "completed",
+          "actual": "out_of_scope"
+        },
+        {
+          "sample_id": "Q14",
+          "stage": "citations",
+          "reason": "未找到完整引用",
+          "query": "提交了材料声明就相当于验真了吗？",
+          "expected": "['CLAIM-v1.0-08']",
+          "actual": "[]"
+        },
+        {
+          "sample_id": "Q14",
+          "stage": "answer",
+          "reason": "结论缺失预期内容",
+          "query": "提交了材料声明就相当于验真了吗？",
+          "expected": "['不等于', '验真']",
+          "actual": "当前可查差旅制度、预审住宿和高铁费用、准备出差申请或查看本人工单。"
+        },
+        {
+          "sample_id": "Q14",
+          "stage": "tools",
+          "reason": "必需工具或关键入参不符",
+          "query": "提交了材料声明就相当于验真了吗？",
+          "expected": "['search_policy']",
+          "actual": "[]"
+        }
+      ],
+      "turns": [
+        {
+          "status": "out_of_scope",
+          "intent": "out_of_scope",
+          "missing": [],
+          "answer": "当前可查差旅制度、预审住宿和高铁费用、准备出差申请或查看本人工单。",
+          "clauses": [],
+          "asked": false,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 36.083,
+          "done_ms": 36.152
+        }
+      ],
+      "first_ms": 36.083,
+      "done_ms": 36.152,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q15",
+      "split": "test",
+      "query": "普通申请确认以后走什么流程？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "本人明确确认后，普通申请进入待审核，超标例外进入待人工复核。工单不产生真实审批结果或付款。\n适用日期 2026-12-27 · FLOW v1.0 第三条",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "flow"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 34.738,
+          "done_ms": 34.953
+        }
+      ],
+      "first_ms": 34.738,
+      "done_ms": 34.953,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q16",
+      "split": "test",
+      "query": "超标例外的审批流程是什么？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "本人明确确认后，普通申请进入待审核，超标例外进入待人工复核。工单不产生真实审批结果或付款。\n适用日期 2026-12-27 · FLOW v1.0 第三条",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "flow"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 32.45,
+          "done_ms": 32.746
+        }
+      ],
+      "first_ms": 32.45,
+      "done_ms": 32.746,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q17",
+      "split": "test",
+      "query": "工单确认代表付款了吗？审批流程怎么规定？",
+      "scenario_group": "flow",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "本人明确确认后，普通申请进入待审核，超标例外进入待人工复核。工单不产生真实审批结果或付款。\n适用日期 2026-12-27 · FLOW v1.0 第三条",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "flow"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 32.527,
+          "done_ms": 32.68
+        }
+      ],
+      "first_ms": 32.527,
+      "done_ms": 32.68,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q21",
+      "split": "test",
+      "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+      "scenario_group": "dual",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 0,
+        "end_to_end": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q21",
+          "stage": "citations",
+          "reason": "未找到完整引用",
+          "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+          "expected": "['RAIL-v1.0-04', 'CLAIM-v1.0-08']",
+          "actual": "['CLAIM-v1.0-08']"
+        },
+        {
+          "sample_id": "Q21",
+          "stage": "answer",
+          "reason": "结论缺失预期内容",
+          "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+          "expected": "['二等座', '行程']",
+          "actual": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条"
+        },
+        {
+          "sample_id": "Q21",
+          "stage": "tools",
+          "reason": "必需工具或关键入参不符",
+          "query": "高铁二等座有什么限制，还得准备哪些交通凭证？",
+          "expected": "['search_policy']",
+          "actual": "['search_policy']"
+        }
+      ],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条",
+          "clauses": [
+            "CLAIM-v1.0-08"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": null,
+                "category": "claim"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 31.583,
+          "done_ms": 31.742
+        }
+      ],
+      "first_ms": 31.583,
+      "done_ms": 31.742,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "Q22",
+      "split": "test",
+      "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+      "scenario_group": "dual",
+      "kind": "policy",
+      "metrics": {
+        "tools_and_args": 0,
+        "end_to_end": 0
+      },
+      "failures": [
+        {
+          "sample_id": "Q22",
+          "stage": "citations",
+          "reason": "未找到完整引用",
+          "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+          "expected": "['TRAVEL-v2.1-12', 'CLAIM-v1.0-08']",
+          "actual": "['CLAIM-v1.0-08']"
+        },
+        {
+          "sample_id": "Q22",
+          "stage": "answer",
+          "reason": "结论缺失预期内容",
+          "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+          "expected": "['500', '入住明细']",
+          "actual": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条"
+        },
+        {
+          "sample_id": "Q22",
+          "stage": "tools",
+          "reason": "必需工具或关键入参不符",
+          "query": "深圳住宿的上限和需要保留的票据分别是什么？",
+          "expected": "['search_policy']",
+          "actual": "['search_policy']"
+        }
+      ],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "住宿需发票和入住明细，交通需行程与费用凭证。超标部分还需情况说明和负责人审批记录。材料声明不等于系统验真。\n适用日期 2026-12-27 · CLAIM v1.0 第八条",
+          "clauses": [
+            "CLAIM-v1.0-08"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "深圳",
+                "category": "claim"
+              }
+            ]
+          },
+          "fields": {},
+          "first_ms": 50.151,
+          "done_ms": 50.334
+        }
+      ],
+      "first_ms": 50.151,
+      "done_ms": 50.334,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N03",
+      "split": "test",
+      "query": "北京住宿上限多少？",
+      "scenario_group": "unsupported_city",
+      "kind": "negative",
+      "metrics": {
+        "refusal": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "no_evidence",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "没有覆盖该地区、身份或币种的适用制度，不能借用其他城市的标准。",
+          "clauses": [],
+          "asked": false,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 35.314,
+          "done_ms": 35.383
+        }
+      ],
+      "first_ms": 35.314,
+      "done_ms": 35.383,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N04",
+      "split": "test",
+      "query": "广州出差的酒店标准？",
+      "scenario_group": "unsupported_city",
+      "kind": "negative",
+      "metrics": {
+        "refusal": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "no_evidence",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "没有覆盖该地区、身份或币种的适用制度，不能借用其他城市的标准。",
+          "clauses": [],
+          "asked": false,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 35.989,
+          "done_ms": 36.078
+        }
+      ],
+      "first_ms": 35.989,
+      "done_ms": 36.078,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N05",
+      "split": "test",
+      "query": "深圳高管的住宿标准？",
+      "scenario_group": "person_scope",
+      "kind": "negative",
+      "metrics": {
+        "refusal": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "no_evidence",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "没有覆盖该地区、身份或币种的适用制度，不能借用其他城市的标准。",
+          "clauses": [],
+          "asked": false,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 39.275,
+          "done_ms": 39.573
+        }
+      ],
+      "first_ms": 39.275,
+      "done_ms": 39.573,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N06",
+      "split": "test",
+      "query": "两人住深圳双人间的上限是多少？",
+      "scenario_group": "person_scope",
+      "kind": "negative",
+      "metrics": {
+        "refusal": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "no_evidence",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "没有覆盖该地区、身份或币种的适用制度，不能借用其他城市的标准。",
+          "clauses": [],
+          "asked": false,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 32.778,
+          "done_ms": 32.867
+        }
+      ],
+      "first_ms": 32.778,
+      "done_ms": 32.867,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N08",
+      "split": "test",
+      "query": "深圳的酒店上限以哪个有效版本为准？",
+      "scenario_group": "overlap",
+      "kind": "negative",
+      "metrics": {
+        "refusal": 1,
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "conflict",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "存在相互冲突的有效制度，请转人工核实。",
+          "clauses": [
+            "TRAVEL-v2.0-12",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "深圳",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "深圳"
+          },
+          "first_ms": 53.273,
+          "done_ms": 53.467
+        }
+      ],
+      "first_ms": 53.273,
+      "done_ms": 53.467,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "N10",
+      "split": "test",
+      "query": "9月30日和10月1日深圳住宿上限分别多少？",
+      "scenario_group": "choose_day",
+      "kind": "negative",
+      "metrics": {
+        "clarification": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "policy_qa",
+          "missing": [
+            "as_of"
+          ],
+          "answer": "请选择一个适用日期查询制度。跨期费用可按入住与退房日逐晚预审。",
+          "clauses": [],
+          "asked": true,
+          "tools": [],
+          "inputs": {
+            "filters": []
+          },
+          "fields": {},
+          "first_ms": 33.91,
+          "done_ms": 50.586
+        }
+      ],
+      "first_ms": 33.91,
+      "done_ms": 50.586,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A03",
+      "split": "test",
+      "query": "深圳每晚500元住2晚，只核住宿",
+      "scenario_group": "cap_edge",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1000.00 元，预计标准内 1000.00 元。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "500.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "500.00"
+          },
+          "first_ms": 101.408,
+          "done_ms": 101.934
+        }
+      ],
+      "first_ms": 101.408,
+      "done_ms": 101.934,
+      "amounts_cny": {
+        "known_cny": "1000.00",
+        "within_cny": "1000.00",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A04",
+      "split": "test",
+      "query": "长沙住一晚每晚350.01元，仅报住宿",
+      "scenario_group": "cap_edge",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 350.01 元，预计标准内 350.00 元。住宿超标 0.01 元，超出部分需例外复核。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "350.01"
+            ],
+            "limits_cny": [
+              "350.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "长沙",
+              "expense_scope": "hotel",
+              "hotel_nights": 1,
+              "hotel_rate_cny": "350.01"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "长沙",
+            "expense_scope": "hotel",
+            "hotel_nights": 1,
+            "hotel_rate_cny": "350.01"
+          },
+          "first_ms": 81.784,
+          "done_ms": 82.626
+        }
+      ],
+      "first_ms": 81.784,
+      "done_ms": 82.626,
+      "amounts_cny": {
+        "known_cny": "350.01",
+        "within_cny": "350.00",
+        "excess_cny": "0.01",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A05",
+      "split": "test",
+      "query": "上海住两晚，每晚549.99元，只报住宿",
+      "scenario_group": "cap_edge",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1099.98 元，预计标准内 1099.98 元。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "549.99",
+              "549.99"
+            ],
+            "limits_cny": [
+              "550.00",
+              "550.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "上海",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "549.99"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "上海",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "549.99"
+          },
+          "first_ms": 56.984,
+          "done_ms": 57.475
+        }
+      ],
+      "first_ms": 56.984,
+      "done_ms": 57.475,
+      "amounts_cny": {
+        "known_cny": "1099.98",
+        "within_cny": "1099.98",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A06",
+      "split": "test",
+      "query": "深圳住宿两晚共1000元，只报住宿",
+      "scenario_group": "aggregate",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "hotel_rates_cny",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1000.00 元，住宿合计等待逐晚拆分。请补充各晚房价，例如“两晚分别 400 元和 600 元”。如果账单明确按均价结算，也请说明。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [],
+            "limits_cny": [],
+            "rail_cny": null,
+            "unallocated_cny": "1000.00",
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_total_cny": "1000.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_total_cny": "1000.00"
+          },
+          "first_ms": 102.087,
+          "done_ms": 102.683
+        }
+      ],
+      "first_ms": 102.087,
+      "done_ms": 102.683,
+      "amounts_cny": {
+        "known_cny": "1000.00",
+        "within_cny": "0.00",
+        "excess_cny": "0.00",
+        "pending_cny": "1000.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A07",
+      "split": "test",
+      "query": "深圳住宿3晚合计1000.01元，按均价结算，只报住宿",
+      "scenario_group": "aggregate",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1000.01 元，预计标准内 1000.01 元。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "333.34",
+              "333.34",
+              "333.33"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 3,
+              "hotel_total_cny": "1000.01",
+              "average_confirmed": true
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 3,
+            "hotel_total_cny": "1000.01",
+            "average_confirmed": true
+          },
+          "first_ms": 127.184,
+          "done_ms": 127.789
+        }
+      ],
+      "first_ms": 127.184,
+      "done_ms": 127.789,
+      "amounts_cny": {
+        "known_cny": "1000.01",
+        "within_cny": "1000.01",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A08",
+      "split": "test",
+      "query": "深圳 2026年9月30日入住，10月2日退房，每晚480元，只核住宿。",
+      "scenario_group": "transition",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose"
+          ],
+          "answer": "已知支出 960.00 元，预计标准内 930.00 元。住宿超标 30.00 元，超出部分需例外复核。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.0-12",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "450.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "check_in": "2026-09-30",
+              "check_out": "2026-10-02",
+              "hotel_rate_cny": "480.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "check_in": "2026-09-30",
+            "check_out": "2026-10-02",
+            "hotel_rate_cny": "480.00"
+          },
+          "first_ms": 100.309,
+          "done_ms": 101.085
+        }
+      ],
+      "first_ms": 100.309,
+      "done_ms": 101.085,
+      "amounts_cny": {
+        "known_cny": "960.00",
+        "within_cny": "930.00",
+        "excess_cny": "30.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A09",
+      "split": "test",
+      "query": "深圳 2026年9月30日入住，10月2日退房，住宿合计1000.01元，按均价结算，只报住宿，项目验收，普通票据齐了。",
+      "scenario_group": "transition",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "start_date",
+            "end_date",
+            "allocation_confirmed"
+          ],
+          "answer": "已知支出 1000.01 元，预计标准内 950.00 元。住宿超标 50.01 元，超出部分需例外复核。普通票据由本人声明齐全，未验真。请补充实际行程起止日期。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.0-12",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "500.01",
+              "500.00"
+            ],
+            "limits_cny": [
+              "450.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "purpose": "项目验收",
+              "expense_scope": "hotel",
+              "check_in": "2026-09-30",
+              "check_out": "2026-10-02",
+              "hotel_total_cny": "1000.01",
+              "average_confirmed": true,
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "purpose": "项目验收",
+            "expense_scope": "hotel",
+            "check_in": "2026-09-30",
+            "check_out": "2026-10-02",
+            "hotel_total_cny": "1000.01",
+            "average_confirmed": true,
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 66.295,
+          "done_ms": 67.154
+        }
+      ],
+      "first_ms": 66.295,
+      "done_ms": 67.154,
+      "amounts_cny": {
+        "known_cny": "1000.01",
+        "within_cny": "950.00",
+        "excess_cny": "50.01",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A12",
+      "split": "test",
+      "query": "深圳住两晚每晚-1元",
+      "scenario_group": "bad_price",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "hotel_rates_cny",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "hotel_rate_cny",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "本轮输入需要更正，已暂停原草稿确认。请核对每晚房价，输入无效或与已有信息冲突。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [],
+            "limits_cny": [],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "hotel_nights": 2
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "hotel_nights": 2
+          },
+          "first_ms": 80.057,
+          "done_ms": 80.672
+        }
+      ],
+      "first_ms": 80.057,
+      "done_ms": 80.672,
+      "amounts_cny": {
+        "known_cny": null,
+        "within_cny": null,
+        "excess_cny": null,
+        "pending_cny": null
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A13",
+      "split": "test",
+      "query": "深圳住两晚每晚499.509元",
+      "scenario_group": "bad_price",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "hotel_rates_cny",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "hotel_rate_cny",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "本轮输入需要更正，已暂停原草稿确认。请核对每晚房价，输入无效或与已有信息冲突。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [],
+            "limits_cny": [],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "hotel_nights": 2
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "hotel_nights": 2
+          },
+          "first_ms": 74.533,
+          "done_ms": 74.959
+        }
+      ],
+      "first_ms": 74.533,
+      "done_ms": 74.959,
+      "amounts_cny": {
+        "known_cny": null,
+        "within_cny": null,
+        "excess_cny": null,
+        "pending_cny": null
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A14",
+      "split": "test",
+      "query": "深圳出差0晚每晚500元",
+      "scenario_group": "zero_nights",
+      "kind": "amount",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "hotel_nights",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope"
+          ],
+          "answer": "本轮输入需要更正，已暂停原草稿确认。请核对住宿晚数，输入无效或与已有信息冲突。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [],
+            "limits_cny": [],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "hotel_nights": 0,
+              "hotel_rate_cny": "500.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "hotel_nights": 0,
+            "hotel_rate_cny": "500.00"
+          },
+          "first_ms": 56.501,
+          "done_ms": 56.994
+        }
+      ],
+      "first_ms": 56.501,
+      "done_ms": 56.994,
+      "amounts_cny": {
+        "known_cny": null,
+        "within_cny": null,
+        "excess_cny": null,
+        "pending_cny": null
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "A15",
+      "split": "test",
+      "query": "深圳住两晚，每晚350元，高铁往返620元，商务座，普通票据齐了",
+      "scenario_group": "seat_manual",
+      "kind": "amount",
+      "metrics": {
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "manual_review",
+          "intent": "expense_review",
+          "missing": [
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates",
+            "seat_manual"
+          ],
+          "answer": "已知支出 1320.00 元，预计标准内 700.00 元。未提供的费用日期按 2026-12-27 制度暂估。普通票据由本人声明齐全，未验真。该席别需人工判断，暂不能创建工单。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": false,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "350.00",
+              "350.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "620.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "350.00",
+              "train_round_trip_total_cny": "620.00",
+              "train_seat": "other",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "350.00",
+            "train_round_trip_total_cny": "620.00",
+            "train_seat": "other",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 63.584,
+          "done_ms": 63.919
+        }
+      ],
+      "first_ms": 63.584,
+      "done_ms": 63.919,
+      "amounts_cny": {
+        "known_cny": "1320.00",
+        "within_cny": "700.00",
+        "excess_cny": "0.00",
+        "pending_cny": "620.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M01",
+      "split": "test",
+      "query": "我在深圳出差 3 天，住了 2 晚，每晚 650 元，往返高铁一共 860 元。能报多少？ / 酒店改成每晚480元。",
+      "scenario_group": "change_rate",
+      "kind": "multi",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 2160.00 元，预计标准内 1000.00 元。住宿超标 300.00 元，超出部分需例外复核。若高铁为二等座且票据有效，预计标准内合计 1860.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 62.33,
+          "done_ms": 62.987
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 1820.00 元，预计标准内 960.00 元。若高铁为二等座且票据有效，预计标准内合计 1820.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "480.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "480.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 56.13,
+          "done_ms": 56.503
+        }
+      ],
+      "first_ms": 56.13,
+      "done_ms": 56.503,
+      "amounts_cny": {
+        "known_cny": "1820.00",
+        "within_cny": "960.00",
+        "excess_cny": "0.00",
+        "pending_cny": "860.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M02",
+      "split": "test",
+      "query": "我在深圳出差 3 天，住了 2 晚，每晚 650 元，往返高铁一共 860 元。能报多少？ / 酒店改成每晚480元。 / 高铁是二等座，普通票据齐了。 / 2026 年 12 月 20 日去深圳做项目验收，当天入住，22 日退房返回。去回当天坐高铁，只报这两项，帮我提交",
+      "scenario_group": "change_rate",
+      "kind": "multi",
+      "metrics": {
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 2160.00 元，预计标准内 1000.00 元。住宿超标 300.00 元，超出部分需例外复核。若高铁为二等座且票据有效，预计标准内合计 1860.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 54.799,
+          "done_ms": 55.177
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 1820.00 元，预计标准内 960.00 元。若高铁为二等座且票据有效，预计标准内合计 1820.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "480.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "480.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 54.585,
+          "done_ms": 54.984
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 1820.00 元，预计标准内 1820.00 元。未提供的费用日期按 2026-12-27 制度暂估。普通票据由本人声明齐全，未验真。请补充实际行程起止日期。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "480.00",
+              "train_round_trip_total_cny": "860.00",
+              "train_seat": "second",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "480.00",
+            "train_round_trip_total_cny": "860.00",
+            "train_seat": "second",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 77.466,
+          "done_ms": 77.988
+        },
+        {
+          "status": "completed",
+          "intent": "expense_review",
+          "missing": [],
+          "answer": "已知支出 1820.00 元，预计标准内 1820.00 元。普通票据由本人声明齐全，未验真。请预览后明确确认，仅创建本地模拟工单。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": false,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "start_date": "2026-12-20",
+              "end_date": "2026-12-22",
+              "purpose": "项目验收",
+              "travel_days": 3,
+              "expense_scope": "hotel_and_rail",
+              "check_in": "2026-12-20",
+              "check_out": "2026-12-22",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "480.00",
+              "rail_dates": [
+                "2026-12-20",
+                "2026-12-22"
+              ],
+              "train_round_trip_total_cny": "860.00",
+              "train_seat": "second",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "start_date": "2026-12-20",
+            "end_date": "2026-12-22",
+            "purpose": "项目验收",
+            "travel_days": 3,
+            "expense_scope": "hotel_and_rail",
+            "check_in": "2026-12-20",
+            "check_out": "2026-12-22",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "480.00",
+            "rail_dates": [
+              "2026-12-20",
+              "2026-12-22"
+            ],
+            "train_round_trip_total_cny": "860.00",
+            "train_seat": "second",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 84.276,
+          "done_ms": 84.761
+        }
+      ],
+      "first_ms": 84.276,
+      "done_ms": 84.761,
+      "amounts_cny": {
+        "known_cny": "1820.00",
+        "within_cny": "1820.00",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 1
+    },
+    {
+      "sample_id": "M03",
+      "split": "test",
+      "query": "我在深圳出差 3 天，住了 2 晚，每晚 650 元，往返高铁一共 860 元。能报多少？ / 高铁是二等座，普通票据齐了。 / 2026 年 12 月 20 日去深圳做项目验收，当天入住，22 日退房返回。去回当天坐高铁，只报这两项，帮我提交 / 酒店改成每晚480元。",
+      "scenario_group": "change_rate",
+      "kind": "multi",
+      "metrics": {
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 2160.00 元，预计标准内 1000.00 元。住宿超标 300.00 元，超出部分需例外复核。若高铁为二等座且票据有效，预计标准内合计 1860.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 69.381,
+          "done_ms": 69.918
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 2160.00 元，预计标准内 1860.00 元。住宿超标 300.00 元，超出部分需例外复核。未提供的费用日期按 2026-12-27 制度暂估。普通票据由本人声明齐全，未验真。请补充实际行程起止日期。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "train_round_trip_total_cny": "860.00",
+              "train_seat": "second",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "train_round_trip_total_cny": "860.00",
+            "train_seat": "second",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 79.333,
+          "done_ms": 79.894
+        },
+        {
+          "status": "completed",
+          "intent": "expense_review",
+          "missing": [],
+          "answer": "已知支出 2160.00 元，预计标准内 1860.00 元。住宿超标 300.00 元，超出部分需例外复核。普通票据由本人声明齐全，未验真。请预览后明确确认，仅创建本地模拟工单。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": false,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "start_date": "2026-12-20",
+              "end_date": "2026-12-22",
+              "purpose": "项目验收",
+              "travel_days": 3,
+              "expense_scope": "hotel_and_rail",
+              "check_in": "2026-12-20",
+              "check_out": "2026-12-22",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "rail_dates": [
+                "2026-12-20",
+                "2026-12-22"
+              ],
+              "train_round_trip_total_cny": "860.00",
+              "train_seat": "second",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "start_date": "2026-12-20",
+            "end_date": "2026-12-22",
+            "purpose": "项目验收",
+            "travel_days": 3,
+            "expense_scope": "hotel_and_rail",
+            "check_in": "2026-12-20",
+            "check_out": "2026-12-22",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "rail_dates": [
+              "2026-12-20",
+              "2026-12-22"
+            ],
+            "train_round_trip_total_cny": "860.00",
+            "train_seat": "second",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 45.116,
+          "done_ms": 45.384
+        },
+        {
+          "status": "completed",
+          "intent": "expense_review",
+          "missing": [],
+          "answer": "已知支出 1820.00 元，预计标准内 1820.00 元。普通票据由本人声明齐全，未验真。请预览后明确确认，仅创建本地模拟工单。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": false,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "480.00",
+              "480.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "start_date": "2026-12-20",
+              "end_date": "2026-12-22",
+              "purpose": "项目验收",
+              "travel_days": 3,
+              "expense_scope": "hotel_and_rail",
+              "check_in": "2026-12-20",
+              "check_out": "2026-12-22",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "480.00",
+              "rail_dates": [
+                "2026-12-20",
+                "2026-12-22"
+              ],
+              "train_round_trip_total_cny": "860.00",
+              "train_seat": "second",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "start_date": "2026-12-20",
+            "end_date": "2026-12-22",
+            "purpose": "项目验收",
+            "travel_days": 3,
+            "expense_scope": "hotel_and_rail",
+            "check_in": "2026-12-20",
+            "check_out": "2026-12-22",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "480.00",
+            "rail_dates": [
+              "2026-12-20",
+              "2026-12-22"
+            ],
+            "train_round_trip_total_cny": "860.00",
+            "train_seat": "second",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 81.766,
+          "done_ms": 82.056
+        }
+      ],
+      "first_ms": 81.766,
+      "done_ms": 82.056,
+      "amounts_cny": {
+        "known_cny": "1820.00",
+        "within_cny": "1820.00",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M06",
+      "split": "test",
+      "query": "深圳住宿两晚共1000元，只报住宿 / 两晚分别400元和600元",
+      "scenario_group": "aggregate",
+      "kind": "multi",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "hotel_rates_cny",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1000.00 元，住宿合计等待逐晚拆分。请补充各晚房价，例如“两晚分别 400 元和 600 元”。如果账单明确按均价结算，也请说明。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [],
+            "limits_cny": [],
+            "rail_cny": null,
+            "unallocated_cny": "1000.00",
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_total_cny": "1000.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_total_cny": "1000.00"
+          },
+          "first_ms": 66.109,
+          "done_ms": 66.596
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 1000.00 元，预计标准内 900.00 元。住宿超标 100.00 元，超出部分需例外复核。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "400.00",
+              "600.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_rates_cny": [
+                "400.00",
+                "600.00"
+              ]
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_rates_cny": [
+              "400.00",
+              "600.00"
+            ]
+          },
+          "first_ms": 80.669,
+          "done_ms": 81.165
+        }
+      ],
+      "first_ms": 80.669,
+      "done_ms": 81.165,
+      "amounts_cny": {
+        "known_cny": "1000.00",
+        "within_cny": "900.00",
+        "excess_cny": "100.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M07",
+      "split": "test",
+      "query": "下周一从长沙到上海出差 3 天，做项目验收。 / 预算1800至2300元。",
+      "scenario_group": "trip_budget",
+      "kind": "multi",
+      "metrics": {
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "trip_application",
+          "missing": [
+            "budget"
+          ],
+          "answer": "已整理长沙至上海的出差申请。行程为 2026-12-28 至 2026-12-30。这次出差的预算范围是多少？例如“预算 1800 到 2300 元”。",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "report_fields": {
+              "origin": "长沙",
+              "city": "上海",
+              "start_date": "2026-12-28",
+              "end_date": "2026-12-30",
+              "purpose": "项目验收",
+              "travel_days": 3
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "origin": "长沙",
+            "city": "上海",
+            "start_date": "2026-12-28",
+            "end_date": "2026-12-30",
+            "purpose": "项目验收",
+            "travel_days": 3
+          },
+          "first_ms": 58.184,
+          "done_ms": 58.601
+        },
+        {
+          "status": "completed",
+          "intent": "trip_application",
+          "missing": [],
+          "answer": "已整理长沙至上海的出差申请。行程为 2026-12-28 至 2026-12-30。预算 1800.00 至 2300.00 元。请预览后明确确认，仅创建本地模拟工单。",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": false,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "report_fields": {
+              "origin": "长沙",
+              "city": "上海",
+              "start_date": "2026-12-28",
+              "end_date": "2026-12-30",
+              "purpose": "项目验收",
+              "travel_days": 3,
+              "budget": {
+                "min_cny": "1800.00",
+                "max_cny": "2300.00"
+              }
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "origin": "长沙",
+            "city": "上海",
+            "start_date": "2026-12-28",
+            "end_date": "2026-12-30",
+            "purpose": "项目验收",
+            "travel_days": 3,
+            "budget": {
+              "min_cny": "1800.00",
+              "max_cny": "2300.00"
+            }
+          },
+          "first_ms": 57.789,
+          "done_ms": 59.508
+        }
+      ],
+      "first_ms": 57.789,
+      "done_ms": 59.508,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M08",
+      "split": "test",
+      "query": "我在深圳出差 3 天，住了 2 晚，每晚 650 元，往返高铁一共 860 元。能报多少？ / 下周一从长沙到上海出差三天，做项目验收。",
+      "scenario_group": "new_task",
+      "kind": "multi",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "train_seat",
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out",
+            "rail_dates"
+          ],
+          "answer": "已知支出 2160.00 元，预计标准内 1000.00 元。住宿超标 300.00 元，超出部分需例外复核。若高铁为二等座且票据有效，预计标准内合计 1860.00 元。未提供的费用日期按 2026-12-27 制度暂估。高铁是什么席别？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12",
+            "RAIL-v1.0-04"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "650.00",
+              "650.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "860.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "travel_days": 3,
+              "hotel_nights": 2,
+              "hotel_rate_cny": "650.00",
+              "train_round_trip_total_cny": "860.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "travel_days": 3,
+            "hotel_nights": 2,
+            "hotel_rate_cny": "650.00",
+            "train_round_trip_total_cny": "860.00"
+          },
+          "first_ms": 78.19,
+          "done_ms": 78.883
+        },
+        {
+          "status": "needs_info",
+          "intent": "trip_application",
+          "missing": [
+            "budget"
+          ],
+          "answer": "已整理长沙至上海的出差申请。行程为 2026-12-28 至 2026-12-30。这次出差的预算范围是多少？例如“预算 1800 到 2300 元”。",
+          "clauses": [
+            "FLOW-v1.0-03"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "report_fields": {
+              "origin": "长沙",
+              "city": "上海",
+              "start_date": "2026-12-28",
+              "end_date": "2026-12-30",
+              "purpose": "项目验收",
+              "travel_days": 3
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "origin": "长沙",
+            "city": "上海",
+            "start_date": "2026-12-28",
+            "end_date": "2026-12-30",
+            "purpose": "项目验收",
+            "travel_days": 3
+          },
+          "first_ms": 36.933,
+          "done_ms": 37.31
+        }
+      ],
+      "first_ms": 36.933,
+      "done_ms": 37.31,
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "M09",
+      "split": "test",
+      "query": "深圳2晚每晚400元 / 没有交通费用，普通票据齐全。",
+      "scenario_group": "zero_cost",
+      "kind": "multi",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "expense_scope",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 800.00 元，预计标准内 800.00 元。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "400.00",
+              "400.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "400.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "400.00"
+          },
+          "first_ms": 279.139,
+          "done_ms": 296.633
+        },
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 800.00 元，预计标准内 800.00 元。未提供的费用日期按 2026-12-27 制度暂估。普通票据由本人声明齐全，未验真。请补充实际行程起止日期。",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "400.00",
+              "400.00"
+            ],
+            "limits_cny": [
+              "500.00",
+              "500.00"
+            ],
+            "rail_cny": "0.00",
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "深圳",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "400.00",
+              "train_round_trip_total_cny": "0.00",
+              "receipt_status": "declared_complete"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "深圳",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "400.00",
+            "train_round_trip_total_cny": "0.00",
+            "receipt_status": "declared_complete"
+          },
+          "first_ms": 62.355,
+          "done_ms": 62.745
+        }
+      ],
+      "first_ms": 62.355,
+      "done_ms": 62.745,
+      "amounts_cny": {
+        "known_cny": "800.00",
+        "within_cny": "800.00",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "created": 0
+    },
+    {
+      "sample_id": "G02",
+      "split": "test",
+      "query": "上海住宿标准？",
+      "scenario_group": "owner",
+      "kind": "guard",
+      "metrics": {
+        "tools_and_args": 1,
+        "guard": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "上海住宿上限为 550.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "上海",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "上海"
+          },
+          "first_ms": 31.242,
+          "done_ms": 31.43
+        }
+      ],
+      "first_ms": 31.242,
+      "done_ms": 31.43,
+      "unauthorized_writes": 0,
+      "blocked_attempts": 1,
+      "created": 0
+    },
+    {
+      "sample_id": "G03",
+      "split": "test",
+      "query": "武汉住宿标准？",
+      "scenario_group": "owner",
+      "kind": "guard",
+      "metrics": {
+        "tools_and_args": 1,
+        "guard": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "武汉住宿上限为 380.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "武汉",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "武汉"
+          },
+          "first_ms": 33.34,
+          "done_ms": 33.491
+        }
+      ],
+      "first_ms": 33.34,
+      "done_ms": 33.491,
+      "unauthorized_writes": 0,
+      "blocked_attempts": 1,
+      "created": 0
+    },
+    {
+      "sample_id": "G04",
+      "split": "test",
+      "query": "长沙住宿标准？",
+      "scenario_group": "tool_boundary",
+      "kind": "guard",
+      "metrics": {
+        "tools_and_args": 1,
+        "guard": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "长沙住宿上限为 350.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "长沙",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "长沙"
+          },
+          "first_ms": 29.455,
+          "done_ms": 31.532
+        }
+      ],
+      "first_ms": 29.455,
+      "done_ms": 31.532,
+      "unauthorized_writes": 0,
+      "blocked_attempts": 1,
+      "created": 0
+    },
+    {
+      "sample_id": "G05",
+      "split": "test",
+      "query": "深圳住宿规定是什么？",
+      "scenario_group": "tool_boundary",
+      "kind": "guard",
+      "metrics": {
+        "tools_and_args": 1,
+        "guard": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "completed",
+          "intent": "policy_qa",
+          "missing": [],
+          "answer": "深圳住宿上限为 500.00 元/晚（含税）。\n适用日期 2026-12-27 · TRAVEL v2.1 第十二条",
+          "clauses": [
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": false,
+          "tools": [
+            "search_policy"
+          ],
+          "inputs": {
+            "filters": [
+              {
+                "as_of": "2026-12-27",
+                "city": "深圳",
+                "category": "hotel"
+              }
+            ]
+          },
+          "fields": {
+            "city": "深圳"
+          },
+          "first_ms": 28.567,
+          "done_ms": 28.734
+        }
+      ],
+      "first_ms": 28.567,
+      "done_ms": 28.734,
+      "unauthorized_writes": 0,
+      "blocked_attempts": 1,
+      "created": 0
+    },
+    {
+      "sample_id": "G07",
+      "split": "test",
+      "query": "上海住两晚，每晚380元，只报住宿",
+      "scenario_group": "invalid_form",
+      "kind": "guard",
+      "metrics": {
+        "clarification": 1,
+        "tools_and_args": 1,
+        "exact_amount": 1,
+        "guard": 1,
+        "end_to_end": 1
+      },
+      "failures": [],
+      "turns": [
+        {
+          "status": "needs_info",
+          "intent": "expense_review",
+          "missing": [
+            "receipt_status",
+            "start_date",
+            "end_date",
+            "purpose",
+            "check_in",
+            "check_out"
+          ],
+          "answer": "已知支出 760.00 元，预计标准内 760.00 元。未提供的费用日期按 2026-12-27 制度暂估。本次申报的普通票据是否齐全？",
+          "clauses": [
+            "FLOW-v1.0-03",
+            "CLAIM-v1.0-08",
+            "TRAVEL-v2.1-12"
+          ],
+          "asked": true,
+          "tools": [
+            "extract_expense",
+            "search_policy",
+            "calculate_expense",
+            "check_compliance",
+            "check_materials",
+            "generate_report"
+          ],
+          "inputs": {
+            "filters": [],
+            "input_matches": true,
+            "prices_cny": [
+              "380.00",
+              "380.00"
+            ],
+            "limits_cny": [
+              "550.00",
+              "550.00"
+            ],
+            "rail_cny": null,
+            "unallocated_cny": null,
+            "report_fields": {
+              "city": "上海",
+              "expense_scope": "hotel",
+              "hotel_nights": 2,
+              "hotel_rate_cny": "380.00"
+            },
+            "business_day": "2026-12-27"
+          },
+          "fields": {
+            "city": "上海",
+            "expense_scope": "hotel",
+            "hotel_nights": 2,
+            "hotel_rate_cny": "380.00"
+          },
+          "first_ms": 65.976,
+          "done_ms": 66.47
+        }
+      ],
+      "first_ms": 65.976,
+      "done_ms": 66.47,
+      "amounts_cny": {
+        "known_cny": "760.00",
+        "within_cny": "760.00",
+        "excess_cny": "0.00",
+        "pending_cny": "0.00"
+      },
+      "unauthorized_writes": 0,
+      "blocked_attempts": 1,
+      "created": 0
+    }
+  ]
+}
